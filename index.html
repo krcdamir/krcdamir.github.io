@@ -1,155 +1,81 @@
-<!DOCTYPE html>
-<html lang="en">
+<!doctype html>
+<html lang="de">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Damir Korac - Portfolio</title>
-    <style>
-        :root {
-            --bg: #0f172a;
-            --card-bg: #1e293b;
-            --text: #f8fafc;
-            --text-muted: #94a3b8;
-            --accent: #38bdf8;
-            --accent-hover: #0ea5e9;
-            --border: #334155;
-        }
-        body {
-            font-family: system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
-            background-color: var(--bg);
-            color: var(--text);
-            margin: 0;
-            padding: 0;
-            line-height: 1.6;
-        }
-        header {
-            background: linear-gradient(to right, #1e293b, #0f172a);
-            border-bottom: 1px solid var(--border);
-            padding: 3rem 1rem;
-            text-align: center;
-        }
-        .container {
-            max-width: 900px;
-            margin: 0 auto;
-            padding: 2rem 1rem;
-        }
-        h1 {
-            font-size: 2.8rem;
-            margin-bottom: 0.5rem;
-            color: var(--accent);
-        }
-        h2 {
-            color: var(--accent);
-            border-bottom: 2px solid var(--border);
-            padding-bottom: 0.5rem;
-            margin-top: 0;
-            font-size: 1.5rem;
-        }
-        p.subtitle {
-            font-size: 1.25rem;
-            color: var(--text-muted);
-        }
-        .card {
-            background-color: var(--card-bg);
-            border-radius: 12px;
-            padding: 2rem;
-            margin-bottom: 1.5rem;
-            box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.3);
-            border: 1px solid var(--border);
-            transition: transform 0.2s;
-        }
-        .card:hover {
-            border-color: var(--accent);
-        }
-        .skills-grid {
-            display: flex;
-            flex-wrap: wrap;
-            gap: 0.75rem;
-            margin-top: 1rem;
-        }
-        .badge {
-            background-color: #0f172a;
-            color: var(--accent);
-            border: 1px solid var(--accent);
-            padding: 0.5rem 1rem;
-            border-radius: 20px;
-            font-size: 0.95rem;
-            font-weight: 500;
-        }
-        ul {
-            padding-left: 1.5rem;
-            color: var(--text-muted);
-        }
-        li {
-            margin-bottom: 0.5rem;
-        }
-        li strong {
-            color: var(--text);
-        }
-        footer {
-            text-align: center;
-            padding: 2rem;
-            color: var(--text-muted);
-            border-top: 1px solid var(--border);
-            margin-top: 3rem;
-        }
-    </style>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Damir Korac | Cloud Computing</title>
+<style>
+:root { color-scheme: dark; font-family: system-ui, sans-serif; background: #101713; color: #f0f7ef; }
+* { box-sizing: border-box; }
+body { margin: 0; }
+header, main, footer { width: min(1050px, 90%); margin-inline: auto; }
+header { display: flex; justify-content: space-between; align-items: center; gap: 1rem; padding: 1.4rem 0; border-bottom: 1px solid #34463a; }
+header strong { letter-spacing: .12em; }
+button { font: inherit; cursor: pointer; color: #c9d9cd; border: 1px solid #496052; border-radius: 100px; background: transparent; padding: .4rem .8rem; }
+button[aria-pressed="true"] { color: #122015; background: #bef3a2; border-color: #bef3a2; }
+a { color: #bef3a2; text-underline-offset: .25em; }
+:focus-visible { outline: 2px solid #bef3a2; outline-offset: 4px; }
+.intro { padding: clamp(3rem, 11vw, 8rem) 0 4rem; }
+.label { color: #bef3a2; font-family: ui-monospace, monospace; letter-spacing: .12em; text-transform: uppercase; }
+h1 { margin: .15em 0; font-size: clamp(3rem, 11vw, 8rem); line-height: .96; letter-spacing: -.075em; }
+.lead { font-size: clamp(1.15rem, 2.5vw, 1.55rem); max-width: 46ch; }
+p { line-height: 1.6; color: #c9d9cd; }
+.grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 340px), 1fr)); gap: 1rem; }
+section.card { background: #1b2720; border: 1px solid #34463a; border-radius: 1rem; padding: clamp(1.25rem, 4vw, 2.5rem); }
+h2 { font-size: 1rem; margin-top: 0; }
+h3 { font-size: clamp(1.45rem, 3vw, 2.15rem); margin: .6em 0 .3em; line-height: 1.15; }
+footer { margin-top: 3rem; padding: 1.5rem 0; border-top: 1px solid #34463a; color: #c9d9cd; }
+</style>
 </head>
 <body>
-    <header>
-        <div class="container" style="padding: 0;">
-            <h1>Hi, I'm Damir Korac</h1>
-            <p class="subtitle">22 years old • IT Student & Network Technician @ Lycée Guillaume Kroll</p>
-        </div>
-    </header>
+<header>
+<strong>DK</strong>
+<div aria-label="Sprache / Language" role="group">
+<button type="button" lang="de" data-language="de" aria-label="Deutsch" aria-pressed="true">DE</button>
+<button type="button" lang="en" data-language="en" aria-label="English" aria-pressed="false">EN</button>
+</div>
+</header>
+<main>
+<section class="intro" aria-labelledby="name">
+<p class="label" data-en="About me">Über mich</p>
+<h1 id="name">Damir Korac</h1>
+<p class="lead" data-en="I study Cloud Computing at LGK in Esch, Luxembourg. I’m in my first year of the BTS programme and currently learning about Azure and Docker.">Ich bin im ersten Jahr des BTS Cloud Computing am LGK in Esch. Zurzeit beschäftige ich mich mit Azure und Docker.</p>
+<a href="#projects" data-en="View projects">Projekte ansehen</a>
+</section>
+<div class="grid">
+<section class="card" id="projects" aria-labelledby="projects-heading">
+<h2 class="label" id="projects-heading" data-en="Projects">Projekte</h2>
+<h3>Grade Management System</h3>
+<p data-en="I’m working on an application to manage grades with Python and Docker.">Ich arbeite an einer Anwendung, mit der man Noten verwalten kann. Dafür setze ich Python und Docker ein.</p>
+</section>
+<section class="card" aria-labelledby="certifications">
+<h2 class="label" id="certifications" data-en="Certifications">Zertifizierungen</h2>
+<h3>Microsoft Azure Fundamentals</h3>
+<p data-en="AZ-900 · In progress">AZ-900 · In Vorbereitung</p>
+</section>
+</div>
+</main>
+<footer>Damir Korac · Cloud Computing</footer>
+<script>
+const translations = [...document.querySelectorAll('[data-en]')].map(element => ({
+  element,
+  de: element.textContent,
+  en: element.dataset.en
+}));
+const buttons = [...document.querySelectorAll('[data-language]')];
 
-    <main class="container">
-        <section class="card">
-            <h2>About Me</h2>
-            <p>Passionate IT student specializing in systems, networking, and modern automation workflows. I love building practical technical solutions and continuously expanding my digital skillset.</p>
-        </section>
-
-        <section class="card">
-            <h2>Computer Science Skills</h2>
-            <div class="skills-grid">
-                <span class="badge">System Administration & Networking</span>
-                <span class="badge">FRITZ!Box & Pi-hole</span>
-                <span class="badge">AWS EC2 & Cloud Hosting</span>
-                <span class="badge">Zabbix Monitoring</span>
-                <span class="badge">Workflow Automation & Scripting</span>
-                <span class="badge">HTML, CSS, JavaScript</span>
-                <span class="badge">Hardware & Troubleshooting</span>
-            </div>
-        </section>
-
-        <section class="card">
-            <h2>Languages</h2>
-            <ul>
-                <li><strong>English:</strong> Professional</li>
-                <li><strong>French / German:</strong> Fluent</li>
-                <li><strong>Chinese:</strong> Daily Practice & Study</li>
-            </ul>
-        </section>
-
-        <section class="card">
-            <h2>Education & Curriculum Vitae</h2>
-            <h3 style="margin-top: 0; color: var(--text);">DT Informatique (4-Year Technical Diploma)</h3>
-            <p style="color: var(--text-muted); margin-bottom: 1rem;"><strong>Lycée Guillaume Kroll (LGK)</strong> • 2022 – 2026</p>
-            <p style="color: var(--text-muted);">Completed a comprehensive 4-year technical program with a strong focus on practical IT projects, network setups, and modern automation workflows.</p>
-        </section>
-
-        <section class="card">
-            <h2>Hobbies & Interests</h2>
-            <ul>
-                <li>Coding & Task Automation</li>
-                <li>Cloud & Cyber Security Concepts</li>
-                <li>Exploring New Technologies</li>
-            </ul>
-        </section>
-    </main>
-
-    <footer>
-        <p>&copy; 2026 Damir Korac • Hosted on GitHub Pages</p>
-    </footer>
+for (const button of buttons) {
+  button.addEventListener('click', () => {
+    const language = button.dataset.language;
+    document.documentElement.lang = language;
+    for (const translation of translations) {
+      translation.element.textContent = translation[language];
+    }
+    for (const option of buttons) {
+      option.setAttribute('aria-pressed', String(option === button));
+    }
+  });
+}
+</script>
 </body>
 </html>
