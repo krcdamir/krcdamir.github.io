@@ -130,6 +130,18 @@ p{margin:0 0 12px}
 .card h3{font-size:22px}
 .card ul{margin:0;padding-left:18px;color:var(--mute);font-size:15px}
 .card .kind{font-size:13px;color:var(--acc);font-weight:600}
+.card.wide{grid-column:1/-1;display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);column-gap:28px;row-gap:10px;align-content:start}
+.card.wide svg{grid-column:1;grid-row:1/span 6;height:100%;min-height:220px;align-self:start}
+.card .more{display:grid;gap:10px}
+.phead{display:flex;justify-content:space-between;align-items:center;gap:12px 20px;flex-wrap:wrap;margin-bottom:20px}
+.phead h2{margin:0}
+.aud-sw button{font-size:14px;padding:9px 14px}
+.card .more[hidden]{display:none}
+.morebtn{align-self:flex-start;justify-self:start;margin-top:2px;border:0;background:none;padding:6px 0;color:var(--acc);font:600 15px Geist,sans-serif;cursor:pointer;display:inline-flex;align-items:center;gap:6px}
+.morebtn::after{content:"";width:7px;height:7px;border-right:2px solid currentColor;border-bottom:2px solid currentColor;transform:translateY(-2px) rotate(45deg);transition:transform .2s}
+.morebtn[aria-expanded=true]::after{transform:translateY(2px) rotate(-135deg)}
+.morebtn:hover{text-decoration:underline}
+.morebtn:focus-visible{outline:2px solid var(--acc);outline-offset:3px;border-radius:4px}
 .card p{color:var(--mute);font-size:15px;margin:0}
 .note{font-size:13px;color:var(--mute);margin-top:14px}
 .dark{background:var(--fill);color:var(--bg)}
@@ -144,7 +156,7 @@ p{margin:0 0 12px}
 .clist b{text-align:right}
 footer.band{padding-block:28px;color:var(--mute);font-size:15px}
 footer .wrap{border-top:1px solid var(--line);padding-top:24px}
-@media(max-width:860px){.hero,.cols,.contact{grid-template-columns:minmax(0,1fr)}.grid3,.grid2,.areas{grid-template-columns:minmax(0,1fr)}.detail{grid-template-columns:minmax(0,1fr);gap:6px}.portrait{width:min(78%,340px)}}
+@media(max-width:860px){.hero,.cols,.contact{grid-template-columns:minmax(0,1fr)}.grid3,.grid2,.areas{grid-template-columns:minmax(0,1fr)}.detail{grid-template-columns:minmax(0,1fr);gap:6px}.card.wide{display:flex}.card.wide svg{height:170px;min-height:0}.portrait{width:min(78%,340px)}}
 @media(max-width:760px){nav .wrap{grid-template-columns:1fr auto}nav ul{grid-column:1/-1;grid-row:2;justify-content:center}}
 @media(max-width:600px){nav ul a{padding:6px 7px;font-size:14px}.span{font-size:12px;padding:0 8px}.yl.odd{display:none}}
 @media(prefers-reduced-motion:reduce){.ptr,.span{transition:none}html{scroll-behavior:auto}}
@@ -231,7 +243,8 @@ footer .wrap{border-top:1px solid var(--line);padding-top:24px}
 </div></section>
 
 <section class="band" id="projekte" style="padding-top:0"><div class="wrap">
-  <h2 data-t="navProj">Projekte</h2>
+  <div class="phead"><h2 data-t="navProj">Projekte</h2>
+    <div class="lang-sw aud-sw" role="group" aria-label="Erklärung / Explanation"><button type="button" data-a="easy" aria-pressed="true">Einfach erklärt</button><button type="button" data-a="tech" aria-pressed="false">Für IT-Leute</button></div></div>
   <div class="grid2" id="proj"></div>
 </div></section>
 
@@ -285,12 +298,12 @@ const T={
 };
 const EDU={
   de:[
-    {k:"dt",t:"Technikerdiplom Informatik",w:"Lycée Guillaume Kroll, Esch-sur-Alzette",when:"2022 – 2026",txt:"Vierjährige Technikerausbildung in Informatik, abgeschlossen.",li:["Programmierung und Softwareentwicklung","Netzwerke, Betriebssysteme und Hardware","Datenbanken und Webentwicklung"]},
+    {k:"dt",t:"Technikerdiplom Informatik",w:"Lycée Guillaume Kroll, Esch-sur-Alzette",when:"2022 – 2026",txt:"Vierjährige Technikerausbildung in Informatik, abgeschlossen.",li:["Programmierung und Softwareentwicklung","Netzwerke, Betriebssysteme und Hardware","Datenbanken und Webentwicklung","Abschlussprojekt: Messstation mit Raspberry Pi, bestanden"]},
     {k:"bts",t:"BTS Cloud Computing",w:"Lycée Guillaume Kroll, Esch-sur-Alzette",when:"seit 2026",txt:"Zweijährige Hochschulausbildung, aktuell im ersten Jahr.",li:["Cloud-Infrastruktur und Virtualisierung","Server- und Netzwerkadministration","Praktikum im zweiten Jahr"]},
     {k:"plan",t:"Nach dem BTS",w:"",when:"ab 2028",txt:"Einstieg in den Job oder weiteres Studium, die Richtung ist noch offen.",li:[]},
     {k:"prak",t:"Praktikum als Informatiker",w:"Gemeinde Düdelingen",when:"2025 · 6 Wochen",txt:"Sechs Wochen Praktikum während meines Technikerdiploms.",cv:"Sechs Wochen während des Technikerdiploms: Netzwerk- und Glasfaserkabel gepatcht und Server konfiguriert.",li:["Netzwerk- und Glasfaserkabel gepatcht","Server konfiguriert","Einblick in den IT-Alltag einer Gemeindeverwaltung"]}],
   en:[
-    {k:"dt",t:"Technician Diploma in IT",w:"Lycée Guillaume Kroll, Esch-sur-Alzette",when:"2022 – 2026",txt:"Four-year IT technician diploma, completed.",li:["Programming and software development","Networks, operating systems and hardware","Databases and web development"]},
+    {k:"dt",t:"Technician Diploma in IT",w:"Lycée Guillaume Kroll, Esch-sur-Alzette",when:"2022 – 2026",txt:"Four-year IT technician diploma, completed.",li:["Programming and software development","Networks, operating systems and hardware","Databases and web development","Final project: Raspberry Pi sensor station, passed"]},
     {k:"bts",t:"BTS Cloud Computing",w:"Lycée Guillaume Kroll, Esch-sur-Alzette",when:"since 2026",txt:"Two-year higher education programme, currently in year one.",li:["Cloud infrastructure and virtualisation","Server and network administration","Internship in year two"]},
     {k:"plan",t:"After the BTS",w:"",when:"from 2028",txt:"Starting a job or further studies, the direction is still open.",li:[]},
     {k:"prak",t:"IT internship",w:"Municipality of Dudelange",when:"2025 · 6 weeks",txt:"Six-week internship during my technician diploma.",cv:"Six weeks during my technician diploma: patched network and fibre cables and configured servers.",li:["Patched network and fibre cables","Configured servers","Insight into the day-to-day IT of a municipal administration"]}]
@@ -300,22 +313,27 @@ const LANGS={
   de:[["Luxemburgisch","Muttersprache",5],["Serbokroatisch","Muttersprache",5],["Deutsch","Sehr gut",4],["Englisch","Gut",3],["Französisch","Grundkenntnisse",2]],
   en:[["Luxembourgish","Native",5],["Serbo-Croatian","Native",5],["German","Fluent",4],["English","Good",3],["French","Basic",2]]};
 const AREAS={
-  de:[{hi:1,t:"Cloud & Infrastruktur",d:"Schwerpunkt meines BTS.",tags:["Microsoft Azure","Docker","Virtualisierung","Linux-Server"]},{t:"Netzwerke & Systeme",d:"Grundlage aus dem Technikerdiplom.",tags:["Netzwerke","Windows & Linux","Hardware"]},{t:"Entwicklung",d:"Code, Daten und Web.",tags:["Programmierung","SQL","HTML & CSS"]}],
-  en:[{hi:1,t:"Cloud & infrastructure",d:"Focus of my BTS.",tags:["Microsoft Azure","Docker","Virtualisation","Linux servers"]},{t:"Networks & systems",d:"Foundation from my technician diploma.",tags:["Networking","Windows & Linux","Hardware"]},{t:"Development",d:"Code, data and web.",tags:["Programming","SQL","HTML & CSS"]}]
+  de:[{hi:1,t:"Cloud & Infrastruktur",d:"Schwerpunkt meines BTS.",tags:["Microsoft Azure","AWS","Docker","Virtualisierung","Linux-Server"]},{t:"Netzwerke & Systeme",d:"Grundlage aus dem Technikerdiplom.",tags:["Netzwerke","Windows & Linux","Hardware"]},{t:"Entwicklung",d:"Code, Daten und Web.",tags:["Programmierung","SQL","HTML & CSS"]}],
+  en:[{hi:1,t:"Cloud & infrastructure",d:"Focus of my BTS.",tags:["Microsoft Azure","AWS","Docker","Virtualisation","Linux servers"]},{t:"Networks & systems",d:"Foundation from my technician diploma.",tags:["Networking","Windows & Linux","Hardware"]},{t:"Development",d:"Code, data and web.",tags:["Programming","SQL","HTML & CSS"]}]
 };
 const PROJ={
   de:[
+    {i:"pif",w:1,k:"Abschlussprojekt Technikerdiplom · 2026 · bestanden",t:"Indoor-Messstation",cv:"Abschlussprojekt (bestanden): Raspberry-Pi-Messstation mit Web- und Backupserver, danach selbst auf AWS EC2 gebracht.",d:"Ein Raspberry Pi misst Temperatur, Luftfeuchtigkeit, Luftdruck, Licht und Luftqualität und schickt die Werte per API an einen eigenen Webserver. Als eigenen Zusatz habe ich das Projekt danach auf AWS gebracht.",
+     li:["Raspberry Pi mit BME280, BH1750 und MQ135, selbst gelötet, im eigenen Gehäuse mit Display im Kiosk-Modus","Ubuntu-Webserver mit Apache, PHP und MariaDB, Messwerte kommen über eine eigene API","Backupserver mit automatischen Datenbank-Backups per Cron","Zusätze: Pi-hole und Zabbix mit Docker Compose, mehr Funktionen auf der Website","Auf drei AWS-EC2-Instanzen umgezogen: Web, Backup und Statusseite, mit HTTPS und CloudWatch-Benachrichtigungen"],tags:["Raspberry Pi","Linux","AWS EC2","Docker","MariaDB","Zabbix"]},
     {i:"gms",k:"Schulprojekt BTS · Projektmanagement",t:"Grade Management System",d:"Web-Anwendung zur Notenverwaltung: Schüler melden sich an und sehen ihre Noten, Lehrer legen Noten an und bearbeiten sie.",
      li:["Python-Webapp mit relationaler SQL-Datenbank","Sichere Passwort-Hashes und Login für zwei Rollen","Komplett in Docker, startet mit einem Befehl: docker compose up","Geplant mit Personas, User Stories, MoSCoW und MS Planner"],tags:["Python","SQL","Docker","MS Planner"]},
     {i:"lab",k:"Teamprojekt BTS · Oktober 2026",t:"Digital Sciences Learning Lab",d:"Im Team eine 50-minütige Unterrichtsstunde in Digital Sciences für 5e-Schüler entwickelt, mit einem eigenen Proof of Concept.",
      li:["Personas und User Stories mit Akzeptanzkriterien","Projektplan in MS Planner mit Meilensteinen, Risiken und Abhängigkeiten","Proof of Concept gebaut und getestet","Unterrichtsmaterial und Präsentation erstellt"],tags:["Projektmanagement","Proof of Concept","MS Planner","Teamarbeit"]}],
   en:[
+    {i:"pif",w:1,k:"Technician diploma final project · 2026 · passed",t:"Indoor sensor station",cv:"Final project (passed): Raspberry Pi sensor station with web and backup server, later moved to AWS EC2 on my own.",d:"A Raspberry Pi measures temperature, humidity, air pressure, light and air quality and sends the values through an API to my own web server. As my own extra, I then moved the project to AWS.",
+     li:["Raspberry Pi with BME280, BH1750 and MQ135, soldered myself, in its own housing with a kiosk-mode display","Ubuntu web server with Apache, PHP and MariaDB, readings arrive through my own API","Backup server with automatic database backups via cron","Extras: Pi-hole and Zabbix with Docker Compose, more features on the website","Moved to three AWS EC2 instances: web, backup and a status page, with HTTPS and CloudWatch notifications"],tags:["Raspberry Pi","Linux","AWS EC2","Docker","MariaDB","Zabbix"]},
     {i:"gms",k:"BTS school project · Project management",t:"Grade Management System",d:"A web application for managing grades: students log in to see their grades, teachers create and update them.",
      li:["Python web app with a relational SQL database","Secure password hashing and login for two roles","Fully containerised with Docker, starts with one command: docker compose up","Planned with personas, user stories, MoSCoW and MS Planner"],tags:["Python","SQL","Docker","MS Planner"]},
     {i:"lab",k:"BTS team project · October 2026",t:"Digital Sciences Learning Lab",d:"Designed a 50-minute Digital Sciences lesson for 5e pupils as a team, backed by our own proof of concept.",
      li:["Personas and user stories with acceptance criteria","MS Planner project plan with milestones, risks and dependencies","Built and tested a proof of concept","Created the teaching materials and presentation"],tags:["Project management","Proof of concept","MS Planner","Teamwork"]}]
 };
 const ic={
+  pif:`<rect x="14" y="40" width="84" height="58" rx="6" fill="var(--ink)"/><rect x="40" y="56" width="26" height="26" rx="3" fill="var(--bg)"/><g fill="var(--acc)"><circle cx="24" cy="48" r="3"/><circle cx="34" cy="48" r="3"/><circle cx="44" cy="48" r="3"/><circle cx="54" cy="48" r="3"/><circle cx="64" cy="48" r="3"/><circle cx="74" cy="48" r="3"/><circle cx="84" cy="48" r="3"/></g><rect x="78" y="64" width="12" height="18" rx="2" fill="var(--fill2)"/><path d="M98 69h18" stroke="var(--fill2)" stroke-width="3" stroke-dasharray="4 4"/><path d="M128 60a14 14 0 0 1 27-6a12 12 0 1 1 6 23h-31a9 9 0 0 1-2-17z" fill="var(--acc)"/><g fill="var(--ink)"><rect x="132" y="88" width="34" height="8" rx="2"/><rect x="132" y="100" width="34" height="8" rx="2"/></g><g stroke="var(--fill2)" stroke-width="3" fill="none" stroke-linecap="round"><path d="M30 28q8-10 16 0"/><path d="M24 22q14-16 28 0"/></g>`,
   gms:`<rect x="30" y="14" width="140" height="94" rx="7" fill="none" stroke="var(--ink)" stroke-width="3"/><line x1="30" y1="30" x2="170" y2="30" stroke="var(--ink)" stroke-width="3"/><circle cx="40" cy="22" r="3" fill="var(--acc)"/><g fill="var(--fill2)"><rect x="42" y="42" width="60" height="7" rx="2"/><rect x="42" y="60" width="50" height="7" rx="2"/><rect x="42" y="78" width="66" height="7" rx="2"/></g><g fill="var(--ink)"><rect x="128" y="39" width="28" height="13" rx="3"/><rect x="128" y="57" width="28" height="13" rx="3"/></g><rect x="128" y="75" width="28" height="13" rx="3" fill="var(--acc)"/><g fill="var(--bg)" font-family="Geist,sans-serif" font-size="9" font-weight="700" text-anchor="middle"><text x="142" y="49">52</text><text x="142" y="67">48</text><text x="142" y="85">55</text></g>`,
   lab:`<path d="M84 16h32M90 16v30L60 98a6 6 0 0 0 5 9h70a6 6 0 0 0 5-9L110 46V16" fill="none" stroke="var(--ink)" stroke-width="3" stroke-linejoin="round"/><path d="M72 78h56l12 20a6 6 0 0 1-5 9H65a6 6 0 0 1-5-9z" fill="var(--acc)"/><g fill="var(--ink)"><circle cx="92" cy="90" r="4"/><circle cx="110" cy="86" r="3"/><circle cx="100" cy="66" r="3"/><circle cx="106" cy="54" r="2"/></g><g fill="none" stroke="var(--fill2)" stroke-width="3" stroke-linecap="round"><path d="M30 40l-12 12 12 12"/><path d="M170 40l12 12-12 12"/></g>`,
   web:`<rect x="20" y="16" width="160" height="88" rx="6" fill="none" stroke="var(--ink)" stroke-width="3"/><line x1="20" y1="32" x2="180" y2="32" stroke="var(--ink)" stroke-width="3"/><circle cx="30" cy="24" r="3" fill="var(--acc)"/><rect x="34" y="44" width="60" height="10" rx="2" fill="var(--ink)"/><rect x="34" y="62" width="100" height="6" rx="2" fill="var(--fill2)"/><rect x="34" y="74" width="80" height="6" rx="2" fill="var(--fill2)"/><rect x="130" y="44" width="36" height="44" rx="4" fill="var(--acc)"/>`,
@@ -335,13 +353,15 @@ T.fr={copy:"Copier",copied:"Copié ✓",prakName:"Stage",hobT:"Salle de sport",h
   mLoad:"Le CV est encore en chargement, réessaie dans un instant.",mSaved:"CV enregistré.",mStart:"Téléchargement lancé.",mNo:"Téléchargement annulé.",mErr:"Téléchargement impossible ici. Ouvre la page dans un navigateur.",
   cvTitle:"Étudiant en BTS Cloud Computing",cvAusb:"Formation",cvSpr:"Langues",cvKennt:"Compétences",cvKontakt:"Contact",cvFile:"CV_Damir_Korac_FR.pdf"};
 EDU.fr=[
-  {k:"dt",t:"Diplôme de technicien en informatique",w:"Lycée Guillaume Kroll, Esch-sur-Alzette",when:"2022 – 2026",txt:"Formation de technicien en informatique sur quatre ans, terminée.",li:["Programmation et développement logiciel","Réseaux, systèmes d'exploitation et matériel","Bases de données et développement web"]},
+  {k:"dt",t:"Diplôme de technicien en informatique",w:"Lycée Guillaume Kroll, Esch-sur-Alzette",when:"2022 – 2026",txt:"Formation de technicien en informatique sur quatre ans, terminée.",li:["Programmation et développement logiciel","Réseaux, systèmes d'exploitation et matériel","Bases de données et développement web","Projet de fin d'études : station de mesure avec Raspberry Pi, réussi"]},
   {k:"bts",t:"BTS Cloud Computing",w:"Lycée Guillaume Kroll, Esch-sur-Alzette",when:"depuis 2026",txt:"Formation supérieure de deux ans, actuellement en première année.",li:["Infrastructure cloud et virtualisation","Administration de serveurs et de réseaux","Stage en deuxième année"]},
   {k:"plan",t:"Après le BTS",w:"",when:"à partir de 2028",txt:"Entrée dans la vie active ou poursuite d'études, la direction reste ouverte.",li:[]},
   {k:"prak",t:"Stage en informatique",w:"Ville de Dudelange",when:"2025 · 6 semaines",txt:"Stage de six semaines pendant mon diplôme de technicien.",cv:"Six semaines pendant le diplôme de technicien : brassage de câbles réseau et fibre, configuration de serveurs.",li:["Brassage de câbles réseau et fibre optique","Configuration de serveurs","Découverte de l'informatique au quotidien dans une administration communale"]}];
 LANGS.fr=[["Luxembourgeois","Langue maternelle",5],["Serbo-croate","Langue maternelle",5],["Allemand","Très bien",4],["Anglais","Bien",3],["Français","Notions de base",2]];
-AREAS.fr=[{hi:1,t:"Cloud & infrastructure",d:"Le cœur de mon BTS.",tags:["Microsoft Azure","Docker","Virtualisation","Serveurs Linux"]},{t:"Réseaux & systèmes",d:"La base de mon diplôme de technicien.",tags:["Réseaux","Windows & Linux","Matériel"]},{t:"Développement",d:"Code, données et web.",tags:["Programmation","SQL","HTML & CSS"]}];
+AREAS.fr=[{hi:1,t:"Cloud & infrastructure",d:"Le cœur de mon BTS.",tags:["Microsoft Azure","AWS","Docker","Virtualisation","Serveurs Linux"]},{t:"Réseaux & systèmes",d:"La base de mon diplôme de technicien.",tags:["Réseaux","Windows & Linux","Matériel"]},{t:"Développement",d:"Code, données et web.",tags:["Programmation","SQL","HTML & CSS"]}];
 PROJ.fr=[
+  {i:"pif",w:1,k:"Projet de fin d'études · Diplôme de technicien · 2026 · réussi",t:"Station de mesure intérieure",cv:"Projet de fin d'études (réussi) : station de mesure Raspberry Pi avec serveurs web et de sauvegarde, migrée ensuite sur AWS EC2.",d:"Un Raspberry Pi mesure la température, l'humidité, la pression, la lumière et la qualité de l'air, puis envoie les valeurs via une API à mon propre serveur web. En plus, j'ai ensuite migré le projet sur AWS.",
+   li:["Raspberry Pi avec BME280, BH1750 et MQ135, soudé moi-même, dans son propre boîtier avec écran en mode kiosque","Serveur web Ubuntu avec Apache, PHP et MariaDB, les mesures arrivent via ma propre API","Serveur de sauvegarde avec sauvegardes automatiques de la base via cron","En plus : Pi-hole et Zabbix avec Docker Compose, plus de fonctions sur le site","Migré sur trois instances AWS EC2 : web, sauvegarde et page de statut, avec HTTPS et notifications CloudWatch"],tags:["Raspberry Pi","Linux","AWS EC2","Docker","MariaDB","Zabbix"]},
   {i:"gms",k:"Projet scolaire BTS · Gestion de projet",t:"Grade Management System",d:"Une application web de gestion des notes : les élèves se connectent pour voir leurs notes, les enseignants les saisissent et les modifient.",
    li:["Application web Python avec une base de données SQL relationnelle","Mots de passe hachés de façon sécurisée et connexion pour deux rôles","Entièrement sous Docker, démarre avec une seule commande : docker compose up","Planifié avec des personas, des user stories, MoSCoW et MS Planner"],tags:["Python","SQL","Docker","MS Planner"]},
   {i:"lab",k:"Projet d'équipe BTS · Octobre 2026",t:"Digital Sciences Learning Lab",d:"Conception en équipe d'un cours de Digital Sciences de 50 minutes pour des élèves de 5e, avec notre propre proof of concept.",
@@ -372,17 +392,25 @@ function show(k){
 }
 track.addEventListener('click',e=>{const b=e.target.closest('.span');if(b)show(b.dataset.k)});
 
+const OPEN=new Set();
+const MORE={de:["Mehr erfahren","Weniger anzeigen"],en:["Learn more","Show less"],fr:["En savoir plus","Afficher moins"]};
+document.addEventListener('click',e=>{const b=e.target.closest('.morebtn');if(!b)return;const m=document.getElementById(b.getAttribute('aria-controls')),open=b.getAttribute('aria-expanded')!=='true';m.hidden=!open;b.setAttribute('aria-expanded',open);const k=b.dataset.p;open?OPEN.add(k):OPEN.delete(k);b.textContent=MORE[L][open?1:0]});
+const EZ={"de": {"pif": {"d": "Ein kleiner Computer misst im Raum, wie warm, feucht und hell es ist und wie gut die Luft ist. Die Werte sieht man live auf einer eigenen Website. Das ganze System habe ich für meine Abschlussprüfung selbst aufgebaut, vom Gerät bis zur Website.", "li": ["Das Messgerät selbst zusammengebaut und gelötet, mit eigenem Bildschirm", "Eine Website, auf der man alle Messwerte sieht", "Automatische Sicherungskopien, damit keine Daten verloren gehen", "Freiwillig danach auch in die Cloud bei Amazon gebracht, mit Meldung aufs Handy, wenn ein Server ausfällt"]}, "gms": {"d": "Eine Website, auf der Schüler ihre Noten sehen und Lehrer Noten eintragen.", "li": ["Jeder hat sein eigenes, sicheres Login", "Schüler sehen nur ihre eigenen Noten, Lehrer können sie bearbeiten", "Lässt sich auf jedem Rechner mit einem einzigen Befehl starten", "Vorher sauber geplant, wie in einem echten Firmenprojekt"]}, "lab": {"d": "Im Team eine Informatik-Schulstunde für jüngere Schüler vorbereitet.", "li": ["Überlegt, was die Schüler brauchen und lernen sollen", "Den Ablauf mit Terminen und Aufgaben geplant", "Eine erste Version gebaut und ausprobiert", "Material und Präsentation für die Stunde erstellt"]}}, "en": {"pif": {"d": "A small computer measures how warm, humid and bright a room is and how good the air is. You can see the readings live on a website. I built the whole system myself for my final exam, from the device to the website.", "li": ["Assembled and soldered the device myself, with its own screen", "A website that shows all the readings", "Automatic backups so no data gets lost", "Afterwards, on my own initiative, moved it to Amazon's cloud, with a phone alert if a server goes down"]}, "gms": {"d": "A website where students see their grades and teachers enter them.", "li": ["Everyone has their own secure login", "Students only see their own grades, teachers can edit them", "Starts on any computer with a single command", "Planned properly first, like a real company project"]}, "lab": {"d": "Prepared a computer science lesson for younger pupils as a team.", "li": ["Worked out what the pupils need and should learn", "Planned the steps with dates and tasks", "Built and tried out a first version", "Created the material and presentation for the lesson"]}}, "fr": {"pif": {"d": "Un petit ordinateur mesure la température, l'humidité, la lumière et la qualité de l'air dans une pièce. On voit les valeurs en direct sur un site web. J'ai construit tout le système moi-même pour mon examen final, de l'appareil jusqu'au site.", "li": ["Appareil assemblé et soudé moi-même, avec son propre écran", "Un site web qui affiche toutes les mesures", "Des sauvegardes automatiques pour ne perdre aucune donnée", "Ensuite, de ma propre initiative, mis dans le cloud d'Amazon, avec une alerte sur le téléphone si un serveur tombe"]}, "gms": {"d": "Un site web où les élèves voient leurs notes et où les enseignants les saisissent.", "li": ["Chacun a son propre identifiant sécurisé", "Les élèves ne voient que leurs notes, les enseignants peuvent les modifier", "Démarre sur n'importe quel ordinateur avec une seule commande", "Bien planifié à l'avance, comme un vrai projet d'entreprise"]}, "lab": {"d": "Préparation en équipe d'un cours d'informatique pour des élèves plus jeunes.", "li": ["Réfléchi à ce dont les élèves ont besoin et à ce qu'ils doivent apprendre", "Planifié le déroulement avec dates et tâches", "Construit et testé une première version", "Créé le matériel et la présentation du cours"]}}};
+const AUDL={de:["Einfach erklärt","Für IT-Leute"],en:["Simply put","For IT people"],fr:["En termes simples","Pour les pros de l'IT"]};
+let AUD='easy';try{if(localStorage.getItem('aud')==='tech')AUD='tech'}catch(e){}
+document.querySelectorAll('.aud-sw button').forEach(b=>b.addEventListener('click',()=>{AUD=b.dataset.a;try{localStorage.setItem('aud',AUD)}catch(e){}render()}));
 function render(){
   document.documentElement.lang=L;
   document.querySelectorAll('[data-t]').forEach(el=>{const v=T[L][el.dataset.t];if(v)el.textContent=v});
-  document.querySelectorAll('.lang-sw button').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.l===L)));
+  document.querySelectorAll('.lang-sw button[data-l]').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.l===L)));
   document.getElementById('langs').innerHTML=LANGS[L].map(([n,lv,s])=>`<div class="lang"><b>${n}</b><span class="lv"><span class="dots" aria-hidden="true">${[1,2,3,4,5].map(i=>`<i class="${i<=s?'on':''}"></i>`).join('')}</span>${lv}</span></div>`).join('');
   document.getElementById('areas').innerHTML=AREAS[L].map(a=>`<div class="area${a.hi?' hi':''}"><h3>${a.t}</h3><p>${a.d}</p><div class="tags">${a.tags.map(t=>`<span>${t}</span>`).join('')}</div></div>`).join('');
-  document.getElementById('proj').innerHTML=PROJ[L].map(p=>`<article class="card"><svg viewBox="0 0 200 120" aria-hidden="true">${ic[p.i]}</svg><div class="kind">${p.k}</div><h3>${p.t}</h3><p>${p.d}</p><ul>${p.li.map(x=>`<li>${x}</li>`).join('')}</ul><div class="tags">${p.tags.map(x=>`<span>${x}</span>`).join('')}</div></article>`).join('');
+  document.querySelectorAll('.aud-sw button').forEach(b=>{b.textContent=AUDL[L][b.dataset.a==='tech'?1:0];b.setAttribute('aria-pressed',b.dataset.a===AUD)});
+  document.getElementById('proj').innerHTML=PROJ[L].map((p,n)=>{const tech=AUD==='tech',ez=EZ[L][p.i],D=tech?p.d:ez.d,LI=tech?p.li:ez.li;const [first,...rest]=D.split(/(?<=\.)\s+/);return `<article class="card${p.w?' wide':''}"><svg viewBox="0 0 200 120" aria-hidden="true">${ic[p.i]}</svg><div class="kind">${p.k}</div><h3>${p.t}</h3><p>${first}</p>${tech?`<div class="tags">${p.tags.map(x=>`<span>${x}</span>`).join('')}</div>`:''}<div class="more" id="more-${n}"${OPEN.has(p.i)?'':' hidden'}>${rest.length?`<p>${rest.join(' ')}</p>`:''}<ul>${LI.map(x=>`<li>${x}</li>`).join('')}</ul></div><button type="button" class="morebtn" data-p="${p.i}" aria-expanded="${OPEN.has(p.i)}" aria-controls="more-${n}">${MORE[L][OPEN.has(p.i)?1:0]}</button></article>`}).join('');
   document.querySelectorAll('.msg').forEach(m=>m.textContent='');
   show(sel);
 }
-document.querySelectorAll('.lang-sw button').forEach(b=>b.addEventListener('click',()=>{L=b.dataset.l;try{localStorage.setItem('lang',L)}catch(e){}render()}));
+document.querySelectorAll('.lang-sw button[data-l]').forEach(b=>b.addEventListener('click',()=>{L=b.dataset.l;try{localStorage.setItem('lang',L)}catch(e){}render()}));
 render();
 
 /* light / dark switch */
@@ -393,7 +421,7 @@ try{const m=localStorage.getItem('mode');if(m==='dark'||m==='light')root.style.c
 tb.addEventListener('click',()=>{const m=isDark()?'light':'dark';root.style.colorScheme=m;try{localStorage.setItem('mode',m)}catch(e){}paintBtn()});
 matchMedia('(prefers-color-scheme: dark)').addEventListener('change',paintBtn);
 new MutationObserver(paintBtn).observe(root,{attributes:true,attributeFilter:['data-theme']});
-document.querySelectorAll('.lang-sw button').forEach(b=>b.addEventListener('click',paintBtn));
+document.querySelectorAll('.lang-sw button[data-l]').forEach(b=>b.addEventListener('click',paintBtn));
 paintBtn();
 
 /* copy e-mail */
@@ -421,26 +449,26 @@ function makeCV(){
   doc.setFontSize(9.5);doc.setTextColor(205);
   doc.text(t.ort+'   ·   damirkorac04@gmail.com',26,36.5);
   doc.text('github.com/krcdamir   ·   linkedin.com/in/koracdamir',26,41.5);
-  y=58;
+  y=55;
   const need=h=>{if(y+h>287){doc.addPage();y=22}};
-  const sec=s=>{need(18);doc.setTextColor(...O);doc.setFont('helvetica','bold');doc.setFontSize(13);doc.text(s,20,y);doc.setDrawColor(201,203,208);doc.line(20,y+2.5,190,y+2.5);y+=9};
+  const sec=s=>{need(12);doc.setTextColor(...O);doc.setFont('helvetica','bold');doc.setFontSize(13);doc.text(s,20,y);doc.setDrawColor(201,203,208);doc.line(20,y+2.5,190,y+2.5);y+=8.5};
   const entry=e=>{
     need(18);
     doc.setTextColor(17);doc.setFont('helvetica','bold');doc.setFontSize(12);doc.text(e.t,20,y);
     doc.setFont('helvetica','normal');doc.setFontSize(10);doc.setTextColor(91,95,102);doc.text(e.when,190,y,{align:'right'});
     y+=5.2;doc.text(e.w,20,y);y+=5.6;doc.setTextColor(17);
-    doc.setTextColor(91,95,102);const d=doc.splitTextToSize(e.cv||e.txt,170);doc.text(d,20,y);y+=d.length*4.6+3.5;
+    doc.setTextColor(91,95,102);const d=doc.splitTextToSize(e.cv||e.txt,170);doc.text(d,20,y);y+=d.length*4.6+2.6;
   };
   sec(t.cvErf);entry(EDU[L].find(e=>e.k==='prak'));
   sec(t.cvAusb);['bts','dt'].forEach(k=>entry(EDU[L].find(e=>e.k===k)));
   sec(t.navProj);
-  PROJ[L].forEach(p=>{const w=doc.splitTextToSize(p.d,170);need(14+w.length*4.6);doc.setTextColor(17);doc.setFont('helvetica','bold');doc.setFontSize(12);doc.text(p.t,20,y);y+=5.2;doc.setFont('helvetica','normal');doc.setFontSize(10);doc.setTextColor(91,95,102);doc.text(w,20,y);y+=w.length*4.6+0.6;doc.setTextColor(...O);doc.text(p.tags.join(", "),20,y);y+=7});
+  PROJ[L].forEach(p=>{const w=doc.splitTextToSize(p.cv||p.d,170);need(14+w.length*4.6);doc.setTextColor(17);doc.setFont('helvetica','bold');doc.setFontSize(12);doc.text(p.t,20,y);y+=5.2;doc.setFont('helvetica','normal');doc.setFontSize(10);doc.setTextColor(91,95,102);doc.text(w,20,y);y+=w.length*4.6+0.6;doc.setTextColor(...O);doc.text(p.tags.join(", "),20,y);y+=6.4});
   sec(t.cvKennt);
-  AREAS[L].forEach(a=>{need(7);doc.setFont('helvetica','bold');doc.setFontSize(11);doc.setTextColor(17);doc.text(a.t,20,y);doc.setFont('helvetica','normal');doc.setTextColor(91,95,102);doc.text(a.tags.join(', '),75,y);y+=6.5});
-  need(7);doc.setFont('helvetica','bold');doc.setTextColor(17);doc.text(t.cvCert,20,y);doc.setFont('helvetica','normal');doc.setTextColor(91,95,102);doc.text('Microsoft Azure Fundamentals (AZ-900) · '+t.certS,75,y);y+=10;
+  AREAS[L].forEach(a=>{need(7);doc.setFont('helvetica','bold');doc.setFontSize(11);doc.setTextColor(17);doc.text(a.t,20,y);doc.setFont('helvetica','normal');doc.setTextColor(91,95,102);const tw=doc.splitTextToSize(a.tags.join(', '),115);doc.text(tw,75,y);y+=6.5+(tw.length-1)*4.8});
+  need(7);doc.setFont('helvetica','bold');doc.setTextColor(17);doc.text(t.cvCert,20,y);doc.setFont('helvetica','normal');doc.setTextColor(91,95,102);doc.text('Microsoft Azure Fundamentals (AZ-900) · '+t.certS,75,y);y+=8.5;
   sec(t.cvSpr);
   LANGS[L].forEach(([n,lv],i)=>{const col=i%2,x=col?110:20;if(!col)need(6.5);doc.setFont('helvetica','bold');doc.setFontSize(11);doc.setTextColor(17);doc.text(n,x,y);doc.setFont('helvetica','normal');doc.setTextColor(91,95,102);doc.text(lv,x+40,y);if(col||i===LANGS[L].length-1)y+=6.5});
-  y+=3.5;sec(t.cvInt);
+  y+=2.5;sec(t.cvInt);
   doc.setFont('helvetica','normal');doc.setFontSize(11);doc.setTextColor(17);doc.text(t.hobT,20,y);
   return doc.output('blob');
 }
