@@ -1,80 +1,386 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="de">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Damir Korac | Cloud Computing</title>
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="claude:viewport-fit-sides" content="cover">
+<title>Damir Korac Portfolio</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;800&family=Geist+Mono:wght@500&display=swap" rel="stylesheet">
 <style>
-:root { color-scheme: dark; font-family: system-ui, sans-serif; background: #101713; color: #f0f7ef; }
-* { box-sizing: border-box; }
-body { margin: 0; }
-header, main, footer { width: min(1050px, 90%); margin-inline: auto; }
-header { display: flex; justify-content: space-between; align-items: center; gap: 1rem; padding: 1.4rem 0; border-bottom: 1px solid #34463a; }
-header strong { letter-spacing: .12em; }
-button { font: inherit; cursor: pointer; color: #c9d9cd; border: 1px solid #496052; border-radius: 100px; background: transparent; padding: .4rem .8rem; }
-button[aria-pressed="true"] { color: #122015; background: #bef3a2; border-color: #bef3a2; }
-a { color: #bef3a2; text-underline-offset: .25em; }
-:focus-visible { outline: 2px solid #bef3a2; outline-offset: 4px; }
-.intro { padding: clamp(3rem, 11vw, 8rem) 0 4rem; }
-.label { color: #bef3a2; font-family: ui-monospace, monospace; letter-spacing: .12em; text-transform: uppercase; }
-h1 { margin: .15em 0; font-size: clamp(3rem, 11vw, 8rem); line-height: .96; letter-spacing: -.075em; }
-.lead { font-size: clamp(1.15rem, 2.5vw, 1.55rem); max-width: 46ch; }
-p { line-height: 1.6; color: #c9d9cd; }
-.grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 340px), 1fr)); gap: 1rem; }
-section.card { background: #1b2720; border: 1px solid #34463a; border-radius: 1rem; padding: clamp(1.25rem, 4vw, 2.5rem); }
-h2 { font-size: 1rem; margin-top: 0; }
-h3 { font-size: clamp(1.45rem, 3vw, 2.15rem); margin: .6em 0 .3em; line-height: 1.15; }
-footer { margin-top: 3rem; padding: 1.5rem 0; border-top: 1px solid #34463a; color: #c9d9cd; }
+/* VOICE everyday, a young cloud computing student, confident and clean
+   IDEA a precision instrument: the path read off one long scale, the pointer at "heute"
+   PICTURE hero: portrait with offset orange frame; below it the full-width timeline scale
+   COLOUR aluminium ground, black ink, orange #ff4f00 pointer; night #141517
+   TYPE Geist 800 display + Geist text
+   LAYOUT nav: name left, links centred, DE/EN right; hero title + buttons left, portrait right; phone stacks */
+:root{color-scheme:light dark;--bg:light-dark(#edf2ec,#101713);--panel:light-dark(#f8fbf7,#1b2720);--ink:light-dark(#101713,#f0f7ef);--mute:light-dark(#4d5e52,#a9bcae);--line:light-dark(#c8d6cb,#34463a);--acc:light-dark(#2f8f3f,#bef3a2);--on-acc:light-dark(#ffffff,#122015);--fill:light-dark(#101713,#f0f7ef);--fill2:light-dark(#7f9585,#5d7364)}
+:root[data-theme=light]{color-scheme:light}
+:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:72px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Geist,system-ui,sans-serif;overflow-x:clip}
+a{color:inherit}
+.band{padding-block:clamp(36px,5vw,80px);padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
+.wrap{max-width:1240px;margin:0 auto}
+nav.band{position:sticky;top:env(safe-area-inset-top,0px);z-index:5;background:color-mix(in srgb,var(--bg) 88%,transparent);backdrop-filter:blur(8px);border-bottom:1px solid var(--line);padding-block:10px}
+body::before{content:"";position:fixed;top:0;left:0;right:0;height:env(safe-area-inset-top,0px);background:var(--bg);z-index:6}
+nav .wrap{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:12px}
+.logo{font-weight:800;letter-spacing:-.02em;text-decoration:none;display:flex;align-items:center;gap:8px;white-space:nowrap}
+.logo i{width:10px;height:10px;border-radius:50%;background:var(--acc);display:inline-block}
+nav ul{list-style:none;display:flex;justify-content:center;gap:2px;margin:0;padding:0;flex-wrap:wrap}
+nav ul a{text-decoration:none;padding:8px 12px;border-radius:8px;font-size:15px;color:var(--mute);white-space:nowrap}
+nav ul a:hover{background:var(--panel);color:var(--ink)}
+.tools{justify-self:end;display:flex;align-items:center;gap:8px}
+.theme-btn{width:40px;height:40px;border:1px solid var(--line);background:var(--panel);color:var(--ink);border-radius:9px;display:grid;place-items:center;cursor:pointer;padding:0}
+.theme-btn:hover{border-color:var(--ink)}
+.theme-btn:focus-visible{outline:2px solid var(--acc);outline-offset:1px}
+.theme-btn .i-sun{display:none}
+.theme-btn.is-dark .i-sun{display:block}
+.theme-btn.is-dark .i-moon{display:none}
+.lang-sw{display:flex;border:1px solid var(--line);border-radius:9px;padding:3px;background:var(--panel)}
+.lang-sw button{border:0;background:transparent;color:var(--mute);font:600 13px Geist,sans-serif;padding:7px 11px;border-radius:6px;cursor:pointer;min-width:40px}
+.lang-sw button[aria-pressed=true]{background:var(--fill);color:var(--bg)}
+.lang-sw button:focus-visible{outline:2px solid var(--acc);outline-offset:1px}
+h1{font-size:clamp(44px,7vw,88px);line-height:.98;letter-spacing:-.04em;font-weight:800;margin:0;text-wrap:balance}
+h2{font-size:clamp(30px,3.6vw,44px);line-height:1.05;letter-spacing:-.02em;font-weight:800;margin:0 0 20px}
+h3{font-size:19px;margin:0 0 6px;letter-spacing:-.01em}
+p{margin:0 0 12px}
+.logo{font-size:20px}
+.role{display:inline-flex;align-items:center;gap:10px;margin-top:18px;background:var(--fill);color:var(--bg);font:600 clamp(15px,1.5vw,18px) Geist,sans-serif;padding:9px 16px;border-radius:999px}
+.role i{width:9px;height:9px;border-radius:50%;background:var(--acc);display:inline-block}
+.lead{font-size:clamp(17px,1.6vw,20px);color:var(--mute);max-width:32em;margin-top:20px}
+.hero{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:clamp(24px,4vw,56px);align-items:center}
+.btns{display:flex;gap:12px;flex-wrap:wrap;margin-top:28px}
+.btn{display:inline-flex;align-items:center;gap:10px;background:var(--acc);color:var(--on-acc);text-decoration:none;font:600 16px Geist,sans-serif;padding:0 22px;border-radius:10px;min-height:50px;border:0;cursor:pointer}
+.btn:hover{filter:brightness(1.08)}
+.btn:focus-visible{outline:2px solid var(--ink);outline-offset:3px}
+.btn.ghost{background:transparent;color:var(--ink);border:2px solid var(--ink)}
+.btn.ghost:hover{background:var(--ink);color:var(--bg)}
+.btn[disabled]{opacity:.6;cursor:wait}
+.msg{font-size:14px;color:var(--mute);margin-top:10px;min-height:1.5em}
+.portrait{position:relative;margin:0;justify-self:center;width:min(100%,400px)}
+.portrait::before{content:"";position:absolute;inset:18px -18px -18px 18px;border:3px solid var(--acc);border-radius:22px}
+.portrait img{position:relative;display:block;width:100%;height:auto;aspect-ratio:4/5;object-fit:cover;object-position:50% 25%;border-radius:22px;background:#3a3c40}
+.portrait figcaption{position:absolute;left:-14px;bottom:28px;background:var(--fill);color:var(--bg);font:600 14px Geist,sans-serif;padding:10px 14px;border-radius:10px;display:flex;align-items:center;gap:8px}
+.portrait figcaption i{width:8px;height:8px;border-radius:50%;background:var(--acc);display:inline-block}
+.scale{margin-top:clamp(40px,5vw,72px);background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:28px clamp(14px,2.5vw,32px) 20px}
+.track{position:relative;height:150px}
+.ticks{position:absolute;left:0;right:0;bottom:0;height:40px}
+.tk{position:absolute;bottom:22px;width:1px;background:var(--ink)}
+.tk.y{height:18px}
+.tk.m{height:7px;background:var(--line)}
+.yl{position:absolute;bottom:0;transform:translateX(-50%);font:500 13px/1 "Geist Mono",monospace;color:var(--mute);white-space:nowrap}
+.span{position:absolute;top:56px;height:44px;border-radius:8px;border:0;cursor:pointer;font:600 14px/1 Geist,sans-serif;text-align:left;padding:0 12px;display:flex;align-items:center;overflow:hidden;white-space:nowrap;transition:transform .15s;outline:2px solid transparent;outline-offset:3px}
+.span:hover{transform:translateY(-2px)}
+.span:focus-visible,.span.on{outline-color:var(--acc)}
+.span.dt{background:var(--fill);color:var(--bg)}
+.span.bts{background:repeating-linear-gradient(-45deg,var(--fill2) 0 6px,color-mix(in srgb,var(--fill2) 70%,transparent) 6px 12px);color:#fff}
+.span.plan{background:transparent;border:2px dashed var(--fill2);color:var(--mute)}
+.ptr{position:absolute;top:0;bottom:22px;width:2px;background:var(--acc);transition:left 1.2s cubic-bezier(.2,.8,.2,1)}
+.ptr::before{content:"";position:absolute;top:-2px;left:-7px;border:8px solid transparent;border-top:10px solid var(--acc)}
+.ptr em{position:absolute;top:14px;left:10px;font:600 13px/1 Geist,sans-serif;font-style:normal;color:var(--acc);white-space:nowrap}
+.detail{margin-top:18px;border-top:1px solid var(--line);padding-top:18px;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2fr);gap:24px}
+.detail .when{font:500 14px/1.4 "Geist Mono",monospace;color:var(--acc)}
+.detail ul{margin:8px 0 0;padding-left:18px;color:var(--mute)}
+.cols{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(24px,4vw,64px)}
+.lang{display:flex;justify-content:space-between;align-items:baseline;gap:16px;border-bottom:1px solid var(--line);padding:14px 0}
+.lang b{font-size:clamp(22px,2.4vw,30px);letter-spacing:-.02em;font-weight:800}
+.lang span{font:500 14px "Geist Mono",monospace;color:var(--mute)}
+.lang:first-child{border-top:1px solid var(--line)}
+.areas,.grid3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+.area{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:22px}
+.area p{color:var(--mute);font-size:15px;margin:0 0 12px}
+.area.hi{background:var(--fill);color:var(--bg);border-color:var(--fill)}
+.area.hi p{color:color-mix(in srgb,var(--bg) 70%,transparent)}
+.tags{display:flex;flex-wrap:wrap;gap:8px}
+.tags span{border:1px solid var(--line);border-radius:999px;padding:5px 12px;font-size:14px}
+.area.hi .tags span{border-color:color-mix(in srgb,var(--bg) 35%,transparent)}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:22px;display:flex;flex-direction:column;gap:10px}
+.cert{margin-top:16px;display:flex;align-items:center;gap:18px;flex-wrap:wrap;background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:18px 22px}
+.cert b{font-size:clamp(18px,2vw,22px);letter-spacing:-.01em}
+.cert .kind{font-size:13px;color:var(--acc);font-weight:600}
+.cert>div{flex:1 1 16em}
+.cert .status{border:1.5px dashed var(--acc);color:var(--ink);border-radius:999px;padding:6px 14px;font-size:14px;font-weight:600;white-space:nowrap}
+.grid2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+.card svg{width:100%;height:170px;border-radius:10px;background:var(--bg)}
+.card h3{font-size:22px}
+.card ul{margin:0;padding-left:18px;color:var(--mute);font-size:15px}
+.card .kind{font-size:13px;color:var(--acc);font-weight:600}
+.card p{color:var(--mute);font-size:15px;margin:0}
+.note{font-size:13px;color:var(--mute);margin-top:14px}
+.dark{background:var(--fill);color:var(--bg)}
+.dark .lead{color:color-mix(in srgb,var(--bg) 70%,transparent)}
+.dark .msg{color:color-mix(in srgb,var(--bg) 65%,transparent)}
+.contact{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:32px;align-items:end}
+.clist{display:grid;gap:10px;font-size:16px}
+.clist div{display:flex;justify-content:space-between;gap:12px;border-bottom:1px solid color-mix(in srgb,var(--bg) 25%,transparent);padding-bottom:10px}
+.clist span{opacity:.7}
+.clist b{text-align:right}
+footer.band{padding-block:28px;color:var(--mute);font-size:15px}
+footer .wrap{border-top:1px solid var(--line);padding-top:24px}
+@media(max-width:860px){.hero,.cols,.contact{grid-template-columns:minmax(0,1fr)}.grid3,.grid2,.areas{grid-template-columns:minmax(0,1fr)}.detail{grid-template-columns:minmax(0,1fr);gap:6px}.portrait{width:min(78%,340px)}}
+@media(max-width:760px){nav .wrap{grid-template-columns:1fr auto}nav ul{grid-column:1/-1;grid-row:2;justify-content:center}}
+@media(max-width:600px){nav ul a{padding:6px 7px;font-size:14px}.span{font-size:12px;padding:0 8px}.yl.odd{display:none}}
+@media(prefers-reduced-motion:reduce){.ptr,.span{transition:none}html{scroll-behavior:auto}}
 </style>
 </head>
 <body>
-<header>
-<strong>DK</strong>
-<div aria-label="Sprache / Language" role="group">
-<button type="button" lang="de" data-language="de" aria-label="Deutsch" aria-pressed="true">DE</button>
-<button type="button" lang="en" data-language="en" aria-label="English" aria-pressed="false">EN</button>
-</div>
-</header>
-<main>
-<section class="intro" aria-labelledby="name">
-<p class="label" data-en="About me">Über mich</p>
-<h1 id="name">Damir Korac</h1>
-<p class="lead" data-en="I study Cloud Computing at LGK in Esch, Luxembourg. I’m in my first year of the BTS programme and currently learning about Azure and Docker.">Ich bin im ersten Jahr des BTS Cloud Computing am LGK in Esch. Zurzeit beschäftige ich mich mit Azure und Docker.</p>
-<a href="#projects" data-en="View projects">Projekte ansehen</a>
-</section>
-<div class="grid">
-<section class="card" id="projects" aria-labelledby="projects-heading">
-<h2 class="label" id="projects-heading" data-en="Projects">Projekte</h2>
-<h3>Grade Management System</h3>
-<p data-en="I’m working on an application to manage grades with Python and Docker.">Ich arbeite an einer Anwendung, mit der man Noten verwalten kann. Dafür setze ich Python und Docker ein.</p>
-</section>
-<section class="card" aria-labelledby="certifications">
-<h2 class="label" id="certifications" data-en="Certifications">Zertifizierungen</h2>
-<h3>Microsoft Azure Fundamentals</h3>
-<p data-en="AZ-900 · In progress">AZ-900 · In Vorbereitung</p>
-</section>
-</div>
-</main>
-<footer>Damir Korac · Cloud Computing</footer>
-<script>
-const translations = [...document.querySelectorAll('[data-en]')].map(element => ({
-  element,
-  de: element.textContent,
-  en: element.dataset.en
-}));
-const buttons = [...document.querySelectorAll('[data-language]')];
+<nav class="band"><div class="wrap">
+  <a class="logo" href="#start" aria-label="Damir Korac"><i></i>DK</a>
+  <ul>
+    <li><a href="#weg" data-t="navWeg">Werdegang</a></li>
+    <li><a href="#ich" data-t="navIch">Über mich</a></li>
+    <li><a href="#skills" data-t="navSkills">Skills</a></li>
+    <li><a href="#projekte" data-t="navProj">Projekte</a></li>
+    <li><a href="#kontakt" data-t="navKontakt">Kontakt</a></li>
+  </ul>
+  <div class="tools">
+    <button type="button" class="theme-btn" id="themeBtn" aria-label="Hell / Dunkel">
+      <svg class="i-moon" viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z" fill="currentColor"/></svg>
+      <svg class="i-sun" viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><circle cx="12" cy="12" r="4.5" fill="currentColor"/><g stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 2v2.5M12 19.5V22M2 12h2.5M19.5 12H22M4.9 4.9l1.8 1.8M17.3 17.3l1.8 1.8M4.9 19.1l1.8-1.8M17.3 6.7l1.8-1.8"/></g></svg>
+    </button>
+    <div class="lang-sw" role="group" aria-label="Sprache / Language">
+      <button type="button" id="l-de" data-l="de" aria-pressed="true">DE</button>
+      <button type="button" id="l-en" data-l="en" aria-pressed="false">EN</button>
+    </div>
+  </div>
+</div></nav>
 
-for (const button of buttons) {
-  button.addEventListener('click', () => {
-    const language = button.dataset.language;
-    document.documentElement.lang = language;
-    for (const translation of translations) {
-      translation.element.textContent = translation[language];
-    }
-    for (const option of buttons) {
-      option.setAttribute('aria-pressed', String(option === button));
-    }
+<header class="band" id="start"><div class="wrap">
+  <div class="hero">
+    <div>
+      <h1>Damir Korac</h1>
+      <div class="role"><i></i><span data-t="role">Student · BTS Cloud Computing</span></div>
+      <p class="lead" data-t="heroLead">Ich mache Infrastruktur, die läuft: Server, Netzwerke und Dienste in der Cloud. Zuhause in Luxemburg.</p>
+      <div class="btns">
+        <button class="btn cvbtn" type="button" data-t="cvBtn">Lebenslauf herunterladen ↓</button>
+        <a class="btn ghost" href="#weg" data-t="heroWeg">Werdegang ansehen ↓</a>
+      </div>
+      <div class="msg" aria-live="polite"></div>
+    </div>
+    <figure class="portrait">
+      <img id="foto" src="foto.webp" alt="Damir Korac" width="400" height="500">
+      <figcaption><i></i><span data-t="ort">Tetange, Luxemburg</span></figcaption>
+    </figure>
+  </div>
+
+  <div class="scale" id="weg">
+    <h2 style="font-size:24px;margin-bottom:22px" data-t="navWeg">Werdegang</h2>
+    <div class="track" id="track">
+      <div class="ticks" id="ticks"></div>
+      <button class="span dt" data-k="dt" type="button">DT Informatique</button>
+      <button class="span bts" data-k="bts" type="button">BTS Cloud Computing</button>
+      <button class="span plan" data-k="plan" type="button" data-t="ziel">Ziel</button>
+      <div class="ptr" id="ptr"><em data-t="heute">heute</em></div>
+    </div>
+    <div class="detail" id="detail"></div>
+  </div>
+</div></header>
+
+<section class="band" id="ich"><div class="wrap cols">
+  <div>
+    <h2 data-t="navIch">Über mich</h2>
+    <p data-t="ich1">Mich interessiert, was hinter einer App passiert: wo die Daten liegen, wie Server miteinander reden und warum ein Dienst auch unter Last stabil bleibt. Genau deshalb bin ich nach der Technikerausbildung in die Cloud gegangen.</p>
+    <p data-t="ich2">Ich zerlege Probleme gern in kleine Schritte, bis etwas Funktionierendes daraus wird. Ich arbeite gern im Team, und durch fünf Sprachen finde ich fast mit jedem eine gemeinsame.</p>
+  </div>
+  <div>
+    <h3 style="margin-bottom:14px" data-t="sprachen">Sprachen</h3>
+    <div id="langs"></div>
+  </div>
+</div></section>
+
+<section class="band" id="skills" style="padding-top:0"><div class="wrap">
+  <h2 data-t="navSkills">Skills</h2>
+  <div class="areas" id="areas"></div>
+  <div class="cert">
+    <svg viewBox="0 0 48 48" width="48" height="48" aria-hidden="true"><path d="M24 4l16 6v12c0 10-7 18-16 22C15 40 8 32 8 22V10z" fill="var(--acc)"/><path d="M17 24l5 5 9-10" fill="none" stroke="var(--on-acc)" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+    <div><div class="kind" data-t="certK">Zertifizierung</div><b>Microsoft Azure Fundamentals (AZ-900)</b></div>
+    <span class="status" data-t="certS">In Vorbereitung</span>
+  </div>
+</div></section>
+
+<section class="band" id="projekte" style="padding-top:0"><div class="wrap">
+  <h2 data-t="navProj">Projekte</h2>
+  <div class="grid2" id="proj"></div>
+</div></section>
+
+<section class="band dark" id="kontakt"><div class="wrap contact">
+  <div>
+    <h2 data-t="kTitle">Lass uns reden.</h2>
+    <p class="lead" data-t="kLead">Offen für Praktika, Projekte und alles rund um Cloud und IT. Hol dir meinen Lebenslauf, alle Infos stehen drin.</p>
+    <div class="btns"><button class="btn cvbtn" type="button" data-t="cvBtn">Lebenslauf herunterladen ↓</button></div>
+    <div class="msg" aria-live="polite"></div>
+  </div>
+  <div class="clist">
+    <div><span data-t="kOrt">Wohnort</span><b data-t="ort">Tetange, Luxemburg</b></div>
+    <div><span data-t="kAusb">Ausbildung</span><b>BTS Cloud Computing</b></div>
+    <div><span data-t="sprachen">Sprachen</span><b>LB · DE · FR · EN · BCS</b></div>
+  </div>
+</div></section>
+
+<footer class="band"><div class="wrap">Damir Korac · Cloud Computing</div></footer>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+<script>
+{
+const T={
+  de:{role:"Student · BTS Cloud Computing",navWeg:"Werdegang",navIch:"Über mich",navSkills:"Skills",navProj:"Projekte",navKontakt:"Kontakt",
+    heroLead:"Ich mache Infrastruktur, die läuft: Server, Netzwerke und Dienste in der Cloud. Zurzeit beschäftige ich mich vor allem mit Azure und Docker.",
+    certK:"Zertifizierung",certS:"In Vorbereitung",cvCert:"Zertifizierung",
+    cvBtn:"Lebenslauf herunterladen ↓",heroWeg:"Werdegang ansehen ↓",ort:"Tetange, Luxemburg",ziel:"Ziel",heute:"heute",
+    ich1:"Mich interessiert, was hinter einer App passiert: wo die Daten liegen, wie Server miteinander reden und warum ein Dienst auch unter Last stabil bleibt. Genau deshalb bin ich nach der Technikerausbildung in die Cloud gegangen.",
+    ich2:"Ich zerlege Probleme gern in kleine Schritte, bis etwas Funktionierendes daraus wird. Ich arbeite gern im Team, und durch fünf Sprachen finde ich fast mit jedem eine gemeinsame.",
+    sprachen:"Sprachen",projNote:"Beispielprojekte, werden durch meine echten Arbeiten ersetzt.",
+    kTitle:"Lass uns reden.",kLead:"Offen für Praktika, Projekte und alles rund um Cloud und IT. Hol dir meinen Lebenslauf, alle Infos stehen drin.",
+    kOrt:"Wohnort",kAusb:"Ausbildung",
+    mLoad:"Der Lebenslauf lädt noch, bitte gleich nochmal versuchen.",mSaved:"Lebenslauf gespeichert.",mStart:"Download gestartet.",mNo:"Download abgebrochen.",mErr:"Download hier nicht möglich. Öffne die Seite im Browser.",
+    cvTitle:"Student BTS Cloud Computing",cvAusb:"Ausbildung",cvSpr:"Sprachen",cvKennt:"Kenntnisse",cvKontakt:"Kontakt",cvFile:"Lebenslauf_Damir_Korac.pdf"},
+  en:{role:"Student · BTS Cloud Computing",navWeg:"Education",navIch:"About me",navSkills:"Skills",navProj:"Projects",navKontakt:"Contact",
+    heroLead:"I build infrastructure that runs: servers, networks and services in the cloud. Right now I'm focused on Azure and Docker.",
+    certK:"Certification",certS:"In preparation",cvCert:"Certification",
+    cvBtn:"Download CV ↓",heroWeg:"See my path ↓",ort:"Tetange, Luxembourg",ziel:"Goal",heute:"today",
+    ich1:"I care about what happens behind an app: where the data lives, how servers talk to each other and why a service stays stable under load. That is exactly why I moved into the cloud after my technician training.",
+    ich2:"I like breaking problems down into small steps until something works. I enjoy working in a team, and with five languages I can find a common one with almost anyone.",
+    sprachen:"Languages",projNote:"Sample projects, to be replaced with my real work.",
+    kTitle:"Let's talk.",kLead:"Open to internships, projects and anything around cloud and IT. Grab my CV, everything is in there.",
+    kOrt:"Location",kAusb:"Education",
+    mLoad:"The CV is still loading, please try again in a moment.",mSaved:"CV saved.",mStart:"Download started.",mNo:"Download cancelled.",mErr:"Download not possible here. Open the page in a browser.",
+    cvTitle:"BTS Cloud Computing student",cvAusb:"Education",cvSpr:"Languages",cvKennt:"Skills",cvKontakt:"Contact",cvFile:"CV_Damir_Korac.pdf"}
+};
+const EDU={
+  de:[
+    {k:"dt",t:"DT Informatique",w:"Lycée Guillaume Kroll, Esch-sur-Alzette",when:"2022 – 2026",txt:"Vierjährige Technikerausbildung in Informatik, abgeschlossen.",li:["Programmierung und Softwareentwicklung","Netzwerke, Betriebssysteme und Hardware","Datenbanken und Webentwicklung"]},
+    {k:"bts",t:"BTS Cloud Computing",w:"Lycée Guillaume Kroll, Esch-sur-Alzette",when:"seit 2026",txt:"Zweijährige Hochschulausbildung, aktuell im ersten Jahr.",li:["Cloud-Infrastruktur und Virtualisierung","Server- und Netzwerkadministration","Praktikum im zweiten Jahr"]},
+    {k:"plan",t:"Nach dem BTS",w:"",when:"ab 2028",txt:"Einstieg in den Job oder weiteres Studium, die Richtung ist noch offen.",li:[]}],
+  en:[
+    {k:"dt",t:"DT Informatique",w:"Lycée Guillaume Kroll, Esch-sur-Alzette",when:"2022 – 2026",txt:"Four-year IT technician diploma, completed.",li:["Programming and software development","Networks, operating systems and hardware","Databases and web development"]},
+    {k:"bts",t:"BTS Cloud Computing",w:"Lycée Guillaume Kroll, Esch-sur-Alzette",when:"since 2026",txt:"Two-year higher education programme, currently in year one.",li:["Cloud infrastructure and virtualisation","Server and network administration","Internship in year two"]},
+    {k:"plan",t:"After the BTS",w:"",when:"from 2028",txt:"Starting a job or further studies, the direction is still open.",li:[]}]
+};
+const SPAN={dt:[[2022,9],[2026,7]],bts:[[2026,9],[2028,7]],plan:[[2028,7],[2029,1]]};
+const LANGS={de:["Luxemburgisch","Deutsch","Französisch","Englisch","Serbokroatisch"],en:["Luxembourgish","German","French","English","Serbo-Croatian"]};
+const LCODE=["LB","DE","FR","EN","BCS"];
+const AREAS={
+  de:[{hi:1,t:"Cloud & Infrastruktur",d:"Schwerpunkt meines BTS.",tags:["Microsoft Azure","Docker","Virtualisierung","Linux-Server"]},{t:"Netzwerke & Systeme",d:"Grundlage aus dem DT.",tags:["Netzwerke","Windows & Linux","Hardware"]},{t:"Entwicklung",d:"Code, Daten und Web.",tags:["Programmierung","SQL","HTML & CSS"]}],
+  en:[{hi:1,t:"Cloud & infrastructure",d:"Focus of my BTS.",tags:["Microsoft Azure","Docker","Virtualisation","Linux servers"]},{t:"Networks & systems",d:"Foundation from the DT.",tags:["Networking","Windows & Linux","Hardware"]},{t:"Development",d:"Code, data and web.",tags:["Programming","SQL","HTML & CSS"]}]
+};
+const PROJ={
+  de:[
+    {i:"gms",k:"Schulprojekt BTS · Projektmanagement",t:"Grade Management System",d:"Web-Anwendung zur Notenverwaltung: Schüler melden sich an und sehen ihre Noten, Lehrer legen Noten an und bearbeiten sie.",
+     li:["Python-Webapp mit relationaler SQL-Datenbank","Sichere Passwort-Hashes und Login für zwei Rollen","Komplett in Docker, startet mit einem Befehl: docker compose up","Geplant mit Personas, User Stories, MoSCoW und MS Planner"],tags:["Python","SQL","Docker","MS Planner"]},
+    {i:"lab",k:"Teamprojekt BTS · Oktober 2026",t:"Digital Sciences Learning Lab",d:"Im Team eine 50-minütige Unterrichtsstunde in Digital Sciences für 5e-Schüler entwickelt, mit einem eigenen Proof of Concept.",
+     li:["Personas und User Stories mit Akzeptanzkriterien","Projektplan in MS Planner mit Meilensteinen, Risiken und Abhängigkeiten","Proof of Concept gebaut und getestet","Unterrichtsmaterial und Präsentation erstellt"],tags:["Projektmanagement","Proof of Concept","MS Planner","Teamarbeit"]}],
+  en:[
+    {i:"gms",k:"BTS school project · Project management",t:"Grade Management System",d:"A web application for managing grades: students log in to see their grades, teachers create and update them.",
+     li:["Python web app with a relational SQL database","Secure password hashing and login for two roles","Fully containerised with Docker, starts with one command: docker compose up","Planned with personas, user stories, MoSCoW and MS Planner"],tags:["Python","SQL","Docker","MS Planner"]},
+    {i:"lab",k:"BTS team project · October 2026",t:"Digital Sciences Learning Lab",d:"Designed a 50-minute Digital Sciences lesson for 5e pupils as a team, backed by our own proof of concept.",
+     li:["Personas and user stories with acceptance criteria","MS Planner project plan with milestones, risks and dependencies","Built and tested a proof of concept","Created the teaching materials and presentation"],tags:["Project management","Proof of concept","MS Planner","Teamwork"]}]
+};
+const ic={
+  gms:`<rect x="30" y="14" width="140" height="94" rx="7" fill="none" stroke="var(--ink)" stroke-width="3"/><line x1="30" y1="30" x2="170" y2="30" stroke="var(--ink)" stroke-width="3"/><circle cx="40" cy="22" r="3" fill="var(--acc)"/><g fill="var(--fill2)"><rect x="42" y="42" width="60" height="7" rx="2"/><rect x="42" y="60" width="50" height="7" rx="2"/><rect x="42" y="78" width="66" height="7" rx="2"/></g><g fill="var(--ink)"><rect x="128" y="39" width="28" height="13" rx="3"/><rect x="128" y="57" width="28" height="13" rx="3"/></g><rect x="128" y="75" width="28" height="13" rx="3" fill="var(--acc)"/><g fill="var(--bg)" font-family="Geist,sans-serif" font-size="9" font-weight="700" text-anchor="middle"><text x="142" y="49">52</text><text x="142" y="67">48</text><text x="142" y="85">55</text></g>`,
+  lab:`<path d="M84 16h32M90 16v30L60 98a6 6 0 0 0 5 9h70a6 6 0 0 0 5-9L110 46V16" fill="none" stroke="var(--ink)" stroke-width="3" stroke-linejoin="round"/><path d="M72 78h56l12 20a6 6 0 0 1-5 9H65a6 6 0 0 1-5-9z" fill="var(--acc)"/><g fill="var(--ink)"><circle cx="92" cy="90" r="4"/><circle cx="110" cy="86" r="3"/><circle cx="100" cy="66" r="3"/><circle cx="106" cy="54" r="2"/></g><g fill="none" stroke="var(--fill2)" stroke-width="3" stroke-linecap="round"><path d="M30 40l-12 12 12 12"/><path d="M170 40l12 12-12 12"/></g>`,
+  web:`<rect x="20" y="16" width="160" height="88" rx="6" fill="none" stroke="var(--ink)" stroke-width="3"/><line x1="20" y1="32" x2="180" y2="32" stroke="var(--ink)" stroke-width="3"/><circle cx="30" cy="24" r="3" fill="var(--acc)"/><rect x="34" y="44" width="60" height="10" rx="2" fill="var(--ink)"/><rect x="34" y="62" width="100" height="6" rx="2" fill="var(--fill2)"/><rect x="34" y="74" width="80" height="6" rx="2" fill="var(--fill2)"/><rect x="130" y="44" width="36" height="44" rx="4" fill="var(--acc)"/>`,
+  net:`<g stroke="var(--ink)" stroke-width="3"><line x1="100" y1="34" x2="44" y2="88"/><line x1="100" y1="34" x2="100" y2="88"/><line x1="100" y1="34" x2="156" y2="88"/></g><rect x="78" y="18" width="44" height="26" rx="4" fill="var(--acc)"/><g fill="var(--ink)"><rect x="28" y="80" width="32" height="22" rx="3"/><rect x="84" y="80" width="32" height="22" rx="3"/><rect x="140" y="80" width="32" height="22" rx="3"/></g>`,
+  vm:`<rect x="40" y="20" width="120" height="84" rx="8" fill="var(--ink)"/><g fill="var(--bg)" opacity=".85"><rect x="52" y="32" width="44" height="30" rx="4"/><rect x="104" y="32" width="44" height="30" rx="4"/><rect x="52" y="68" width="44" height="26" rx="4"/></g><rect x="104" y="68" width="44" height="26" rx="4" fill="var(--acc)"/>`
+};
+
+let L='de',sel='bts';
+try{const s=localStorage.getItem('lang');if(s==='de'||s==='en')L=s;else if(!/^de/i.test(navigator.language||''))L='en'}catch(e){}
+
+/* timeline */
+const Y0=2022,Y1=2029,pos=(y,m)=>((y+(m-1)/12)-Y0)/(Y1-Y0)*100;
+const track=document.getElementById('track');
+let h='';
+for(let y=Y0;y<=Y1;y++){
+  h+=`<div class="tk y" style="left:${pos(y,1)}%"></div><div class="yl${(y-Y0)%2?' odd':''}" style="left:${pos(y,1)}%">${y}</div>`;
+  if(y<Y1)for(let m=4;m<=10;m+=3)h+=`<div class="tk m" style="left:${pos(y,m)}%"></div>`;
+}
+document.getElementById('ticks').innerHTML=h;
+track.querySelectorAll('.span').forEach(b=>{const [s,e]=SPAN[b.dataset.k],l=pos(...s),r=pos(...e);b.style.left=l+'%';b.style.width=(r-l-.4)+'%'});
+const ptr=document.getElementById('ptr'),now=new Date();
+ptr.style.left='0%';
+setTimeout(()=>{ptr.style.left=Math.min(pos(now.getFullYear(),now.getMonth()+1),99.5)+'%'},300);
+const det=document.getElementById('detail');
+function show(k){
+  sel=k;const d=EDU[L].find(e=>e.k===k);
+  track.querySelectorAll('.span').forEach(b=>b.classList.toggle('on',b.dataset.k===k));
+  det.innerHTML=`<div><div class="when">${d.when}</div><h3>${d.t}</h3><div style="color:var(--mute);font-size:15px">${d.w}</div></div><div><p>${d.txt}</p>${d.li.length?'<ul>'+d.li.map(x=>`<li>${x}</li>`).join('')+'</ul>':''}</div>`;
+}
+track.addEventListener('click',e=>{const b=e.target.closest('.span');if(b)show(b.dataset.k)});
+
+function render(){
+  document.documentElement.lang=L;
+  document.querySelectorAll('[data-t]').forEach(el=>{const v=T[L][el.dataset.t];if(v)el.textContent=v});
+  document.querySelectorAll('.lang-sw button').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.l===L)));
+  document.getElementById('langs').innerHTML=LANGS[L].map((l,i)=>`<div class="lang"><b>${l}</b><span>${LCODE[i]}</span></div>`).join('');
+  document.getElementById('areas').innerHTML=AREAS[L].map(a=>`<div class="area${a.hi?' hi':''}"><h3>${a.t}</h3><p>${a.d}</p><div class="tags">${a.tags.map(t=>`<span>${t}</span>`).join('')}</div></div>`).join('');
+  document.getElementById('proj').innerHTML=PROJ[L].map(p=>`<article class="card"><svg viewBox="0 0 200 120" aria-hidden="true">${ic[p.i]}</svg><div class="kind">${p.k}</div><h3>${p.t}</h3><p>${p.d}</p><ul>${p.li.map(x=>`<li>${x}</li>`).join('')}</ul><div class="tags">${p.tags.map(x=>`<span>${x}</span>`).join('')}</div></article>`).join('');
+  document.querySelectorAll('.msg').forEach(m=>m.textContent='');
+  show(sel);
+}
+document.querySelectorAll('.lang-sw button').forEach(b=>b.addEventListener('click',()=>{L=b.dataset.l;try{localStorage.setItem('lang',L)}catch(e){}render()}));
+render();
+
+/* light / dark switch */
+const root=document.documentElement,tb=document.getElementById('themeBtn');
+const isDark=()=>{const f=root.style.colorScheme;if(f)return f==='dark';const a=root.getAttribute('data-theme');if(a)return a==='dark';return matchMedia('(prefers-color-scheme: dark)').matches};
+const paintBtn=()=>{const d=isDark();tb.classList.toggle('is-dark',d);tb.setAttribute('aria-label',L==='de'?(d?'Hell anzeigen':'Dunkel anzeigen'):(d?'Light mode':'Dark mode'))};
+try{const m=localStorage.getItem('mode');if(m==='dark'||m==='light')root.style.colorScheme=m}catch(e){}
+tb.addEventListener('click',()=>{const m=isDark()?'light':'dark';root.style.colorScheme=m;try{localStorage.setItem('mode',m)}catch(e){}paintBtn()});
+matchMedia('(prefers-color-scheme: dark)').addEventListener('change',paintBtn);
+new MutationObserver(paintBtn).observe(root,{attributes:true,attributeFilter:['data-theme']});
+document.querySelectorAll('.lang-sw button').forEach(b=>b.addEventListener('click',paintBtn));
+paintBtn();
+
+/* photo as JPEG for the PDF */
+let fotoJpg=null;
+const fimg=document.getElementById('foto');
+const grab=()=>{try{const c=document.createElement('canvas');const w=fimg.naturalWidth,hh=fimg.naturalHeight;const s=Math.min(w,hh*0.8);c.width=480;c.height=600;c.getContext('2d').drawImage(fimg,(w-s)/2,0,s,s*1.25,0,0,480,600);fotoJpg=c.toDataURL('image/jpeg',.9)}catch(e){fotoJpg=null}};
+if(fimg.complete&&fimg.naturalWidth)grab();else fimg.addEventListener('load',grab);
+
+/* CV as PDF, in the selected language */
+function makeCV(){
+  const t=T[L],{jsPDF}=window.jspdf,doc=new jsPDF({unit:'mm',format:'a4'}),O=[47,143,63];let y;
+  doc.setFillColor(16,23,19);doc.rect(0,0,210,46,'F');
+  doc.setFillColor(...O);doc.circle(20,18,2.2,'F');
+  if(fotoJpg){doc.setFillColor(...O);doc.roundedRect(163,6.5,29,35,2,2,'F');doc.addImage(fotoJpg,'JPEG',164,7.5,27,33.75)}
+  doc.setTextColor(255);doc.setFont('helvetica','bold');doc.setFontSize(28);doc.text('Damir Korac',26,21);
+  doc.setFont('helvetica','normal');doc.setFontSize(12);doc.text(t.cvTitle,26,30);
+  doc.setFontSize(10);doc.setTextColor(200);doc.text(t.ort+'   ·   linkedin.com/in/koracdamir',26,38);
+  y=62;
+  const sec=s=>{doc.setTextColor(...O);doc.setFont('helvetica','bold');doc.setFontSize(13);doc.text(s,20,y);doc.setDrawColor(201,203,208);doc.line(20,y+2.5,190,y+2.5);y+=11};
+  sec(t.cvAusb);
+  EDU[L].filter(e=>e.k!=='plan').reverse().forEach(e=>{
+    doc.setTextColor(17);doc.setFont('helvetica','bold');doc.setFontSize(12);doc.text(e.t,20,y);
+    doc.setFont('helvetica','normal');doc.setFontSize(10);doc.setTextColor(91,95,102);doc.text(e.when,190,y,{align:'right'});
+    y+=5.5;doc.text(e.w,20,y);y+=6;doc.setTextColor(17);
+    e.li.forEach(l=>{doc.text('–  '+l,24,y);y+=5.5});y+=6;
   });
+  sec(t.navProj);
+  PROJ[L].forEach(p=>{doc.setTextColor(17);doc.setFont('helvetica','bold');doc.setFontSize(12);doc.text(p.t,20,y);y+=5.5;doc.setFont('helvetica','normal');doc.setFontSize(10);doc.setTextColor(91,95,102);const w=doc.splitTextToSize(p.d,170);doc.text(w,20,y);y+=w.length*4.8+1;doc.text(p.tags.join(', '),20,y);y+=8});
+  y+=2;
+  sec(t.cvSpr);
+  doc.setTextColor(17);doc.setFont('helvetica','normal');doc.setFontSize(11);doc.text(LANGS[L].join('   ·   '),20,y);y+=10;
+  sec(t.cvKennt);
+  AREAS[L].forEach(a=>{doc.setFont('helvetica','bold');doc.setFontSize(11);doc.setTextColor(17);doc.text(a.t,20,y);doc.setFont('helvetica','normal');doc.setTextColor(91,95,102);doc.text(a.tags.join(', '),75,y);y+=7});
+  y+=4;sec(t.cvCert);
+  doc.setTextColor(17);doc.setFont('helvetica','bold');doc.setFontSize(11);doc.text('Microsoft Azure Fundamentals (AZ-900)',20,y);doc.setFont('helvetica','normal');doc.setTextColor(91,95,102);doc.text(t.certS,190,y,{align:'right'});
+  return doc.output('blob');
+}
+let dl=null;
+(async()=>{try{dl=await window.claude?.use?.('downloads')}catch(e){dl=null}})();
+document.querySelectorAll('.cvbtn').forEach(b=>b.addEventListener('click',async()=>{
+  const t=T[L],msg=b.closest('.btns').parentElement.querySelector('.msg');
+  if(!window.jspdf){msg.textContent=t.mLoad;return}
+  b.disabled=true;msg.textContent='';
+  try{
+    const blob=makeCV();
+    if(dl){await dl.save({filename:t.cvFile,data:blob});msg.textContent=t.mSaved}
+    else{const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download=t.cvFile;document.body.appendChild(a);a.click();a.remove();msg.textContent=t.mStart}
+  }catch(e){msg.textContent=e&&e.code==='declined'?t.mNo:t.mErr}
+  b.disabled=false;
+}));
 }
 </script>
 </body>
