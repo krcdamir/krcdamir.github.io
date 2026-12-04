@@ -5,6 +5,16 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="claude:viewport-fit-sides" content="cover">
 <title>Damir Korac Portfolio</title>
+<meta name="description" content="Damir Korac, Student BTS Cloud Computing am Lycée Guillaume Kroll in Luxemburg. Werdegang, Projekte und Lebenslauf.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://krcdamir.github.io/">
+<meta property="og:title" content="Damir Korac · BTS Cloud Computing">
+<meta property="og:description" content="Werdegang, Projekte und Lebenslauf zum Download.">
+<meta property="og:image" content="https://krcdamir.github.io/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 64 64%27%3E%3Crect width=%2764%27 height=%2764%27 rx=%2714%27 fill=%27%23101713%27/%3E%3Ctext x=%2732%27 y=%2743%27 font-family=%27Arial,sans-serif%27 font-weight=%27800%27 font-size=%2730%27 fill=%27%23bef3a2%27 text-anchor=%27middle%27%3EDK%3C/text%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;800&family=Geist+Mono:wght@500&display=swap" rel="stylesheet">
 <style>
@@ -74,6 +84,7 @@ p{margin:0 0 12px}
 .span:focus-visible,.span.on{outline-color:var(--acc)}
 .span.dt{background:var(--fill);color:var(--bg)}
 .span.bts{background:repeating-linear-gradient(-45deg,var(--fill2) 0 6px,color-mix(in srgb,var(--fill2) 70%,transparent) 6px 12px);color:#fff}
+.span.prak{top:8px;height:32px;background:var(--panel);border:2px solid var(--acc);color:var(--ink);font-size:13px}
 .span.plan{background:transparent;border:2px dashed var(--fill2);color:var(--mute)}
 .ptr{position:absolute;top:0;bottom:22px;width:2px;background:var(--acc);transition:left 1.2s cubic-bezier(.2,.8,.2,1)}
 .ptr::before{content:"";position:absolute;top:-2px;left:-7px;border:8px solid transparent;border-top:10px solid var(--acc)}
@@ -84,7 +95,21 @@ p{margin:0 0 12px}
 .cols{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(24px,4vw,64px)}
 .lang{display:flex;justify-content:space-between;align-items:baseline;gap:16px;border-bottom:1px solid var(--line);padding:14px 0}
 .lang b{font-size:clamp(22px,2.4vw,30px);letter-spacing:-.02em;font-weight:800}
-.lang span{font:500 14px "Geist Mono",monospace;color:var(--mute)}
+.lang .lv{display:flex;align-items:center;gap:12px;font-size:15px;color:var(--mute);white-space:nowrap}
+.dots{display:flex;gap:4px}
+.dots i{width:9px;height:9px;border-radius:50%;background:var(--line);display:block}
+.dots i.on{background:var(--acc)}
+.hobby{display:flex;align-items:center;gap:12px;margin-top:22px;padding:14px 18px;background:var(--panel);border:1px solid var(--line);border-radius:14px;max-width:30em}
+.hobby svg{flex:none;color:var(--acc)}
+.hobby b{display:block}
+.hobby span{color:var(--mute);font-size:15px}
+.clist a{text-decoration:none;text-align:right;overflow-wrap:anywhere}
+.clist a:hover{text-decoration:underline}
+.mailrow{display:flex;align-items:center;gap:10px;flex-wrap:wrap;justify-content:flex-end;opacity:1!important}
+.copy{border:1px solid color-mix(in srgb,var(--bg) 40%,transparent);background:transparent;color:var(--bg);font:600 13px Geist,sans-serif;padding:6px 12px;border-radius:999px;cursor:pointer;min-height:32px}
+.copy:hover{background:var(--bg);color:var(--fill)}
+.copy:focus-visible{outline:2px solid var(--acc);outline-offset:2px}
+.progress{position:fixed;top:0;left:0;height:3px;width:100%;background:var(--acc);transform-origin:0 50%;transform:scaleX(0);z-index:7;pointer-events:none}
 .lang:first-child{border-top:1px solid var(--line)}
 .areas,.grid3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
 .area{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:22px}
@@ -110,6 +135,8 @@ p{margin:0 0 12px}
 .dark{background:var(--fill);color:var(--bg)}
 .dark .lead{color:color-mix(in srgb,var(--bg) 70%,transparent)}
 .dark .msg{color:color-mix(in srgb,var(--bg) 65%,transparent)}
+.dark .btn.ghost{color:var(--bg);border-color:var(--bg)}
+.dark .btn.ghost:hover{background:var(--bg);color:var(--fill)}
 .contact{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:32px;align-items:end}
 .clist{display:grid;gap:10px;font-size:16px}
 .clist div{display:flex;justify-content:space-between;gap:12px;border-bottom:1px solid color-mix(in srgb,var(--bg) 25%,transparent);padding-bottom:10px}
@@ -124,6 +151,7 @@ footer .wrap{border-top:1px solid var(--line);padding-top:24px}
 </style>
 </head>
 <body>
+<div class="progress" id="progress"></div>
 <nav class="band"><div class="wrap">
   <a class="logo" href="#start" aria-label="Damir Korac"><i></i>DK</a>
   <ul>
@@ -141,6 +169,7 @@ footer .wrap{border-top:1px solid var(--line);padding-top:24px}
     <div class="lang-sw" role="group" aria-label="Sprache / Language">
       <button type="button" id="l-de" data-l="de" aria-pressed="true">DE</button>
       <button type="button" id="l-en" data-l="en" aria-pressed="false">EN</button>
+      <button type="button" id="l-fr" data-l="fr" aria-pressed="false">FR</button>
     </div>
   </div>
 </div></nav>
@@ -165,6 +194,7 @@ footer .wrap{border-top:1px solid var(--line);padding-top:24px}
     <h2 style="font-size:24px;margin-bottom:22px" data-t="navWeg">Werdegang</h2>
     <div class="track" id="track">
       <div class="ticks" id="ticks"></div>
+      <button class="span prak" data-k="prak" type="button" data-t="prakName">Praktikum</button>
       <button class="span dt" data-k="dt" type="button" data-t="dtName">Technikerdiplom</button>
       <button class="span bts" data-k="bts" type="button">BTS Cloud Computing</button>
       <button class="span plan" data-k="plan" type="button" data-t="ziel">Ziel</button>
@@ -179,6 +209,10 @@ footer .wrap{border-top:1px solid var(--line);padding-top:24px}
     <h2 data-t="navIch">Über mich</h2>
     <p data-t="ich1">Mich interessiert, was hinter einer App passiert: wo die Daten liegen, wie Server miteinander reden und warum ein Dienst auch unter Last stabil bleibt. Genau deshalb bin ich nach der Technikerausbildung in die Cloud gegangen.</p>
     <p data-t="ich2">Ich zerlege Probleme gern in kleine Schritte, bis etwas Funktionierendes daraus wird. Ich arbeite gern im Team, und durch fünf Sprachen finde ich fast mit jedem eine gemeinsame.</p>
+    <div class="hobby">
+      <svg viewBox="0 0 24 24" width="30" height="30" aria-hidden="true"><g fill="currentColor"><rect x="1" y="8" width="3" height="8" rx="1"/><rect x="4.5" y="6" width="3.5" height="12" rx="1"/><rect x="16" y="6" width="3.5" height="12" rx="1"/><rect x="20" y="8" width="3" height="8" rx="1"/><rect x="8" y="10.8" width="8" height="2.4" rx="1"/></g></svg>
+      <div><b data-t="hobT">Fitnessstudio</b><span data-t="hobD">Mein Ausgleich zum Bildschirm: Ich trainiere regelmäßig.</span></div>
+    </div>
   </div>
   <div>
     <h3 style="margin-bottom:14px" data-t="sprachen">Sprachen</h3>
@@ -204,14 +238,17 @@ footer .wrap{border-top:1px solid var(--line);padding-top:24px}
 <section class="band dark" id="kontakt"><div class="wrap contact">
   <div>
     <h2 data-t="kTitle">Lass uns reden.</h2>
-    <p class="lead" data-t="kLead">Offen für Praktika, Projekte und alles rund um Cloud und IT. Hol dir meinen Lebenslauf, alle Infos stehen drin.</p>
-    <div class="btns"><button class="btn cvbtn" type="button" data-t="cvBtn">Lebenslauf herunterladen ↓</button></div>
+    <p class="lead" data-t="kLead">Offen für Praktika, Projekte und alles rund um Cloud und IT. Schreib mir eine E-Mail oder hol dir meinen Lebenslauf.</p>
+    <div class="btns">
+      <a class="btn" href="mailto:damirkorac04@gmail.com" data-t="kMail">E-Mail schreiben →</a>
+      <button class="btn ghost cvbtn" type="button" data-t="cvBtn">Lebenslauf herunterladen ↓</button>
+    </div>
     <div class="msg" aria-live="polite"></div>
   </div>
   <div class="clist">
+    <div><span>E-Mail</span><span class="mailrow"><a href="mailto:damirkorac04@gmail.com">damirkorac04@gmail.com</a><button type="button" class="copy" id="copyMail" data-t="copy">Kopieren</button></span></div>
+    <div><span>GitHub</span><a href="https://github.com/krcdamir">github.com/krcdamir ↗</a></div>
     <div><span data-t="kOrt">Wohnort</span><b data-t="ort">Tetange, Luxemburg</b></div>
-    <div><span data-t="kAusb">Ausbildung</span><b>BTS Cloud Computing</b></div>
-    <div><span data-t="sprachen">Sprachen</span><b>LB · DE · FR · EN · BCS</b></div>
   </div>
 </div></section>
 
@@ -221,25 +258,27 @@ footer .wrap{border-top:1px solid var(--line);padding-top:24px}
 <script>
 {
 const T={
-  de:{dtName:"Technikerdiplom",role:"Student · BTS Cloud Computing",navWeg:"Werdegang",navIch:"Über mich",navSkills:"Skills",navProj:"Projekte",navKontakt:"Kontakt",
+  de:{copy:"Kopieren",copied:"Kopiert ✓",prakName:"Praktikum",hobT:"Fitnessstudio",hobD:"Mein Ausgleich zum Bildschirm: Ich trainiere regelmäßig.",kMail:"E-Mail schreiben →",cvErf:"Erfahrung",cvInt:"Interessen",
+    kLead:"Offen für Praktika, Projekte und alles rund um Cloud und IT. Schreib mir eine E-Mail oder hol dir meinen Lebenslauf.",dtName:"Technikerdiplom",role:"Student · BTS Cloud Computing",navWeg:"Werdegang",navIch:"Über mich",navSkills:"Skills",navProj:"Projekte",navKontakt:"Kontakt",
     heroLead:"Ich mache Infrastruktur, die läuft: Server, Netzwerke und Dienste in der Cloud. Zurzeit beschäftige ich mich vor allem mit Azure und Docker.",
     certK:"Zertifizierung",certS:"In Vorbereitung",cvCert:"Zertifizierung",
     cvBtn:"Lebenslauf herunterladen ↓",heroWeg:"Werdegang ansehen ↓",ort:"Tetange, Luxemburg",ziel:"Ziel",heute:"heute",
     ich1:"Mich interessiert, was hinter einer App passiert: wo die Daten liegen, wie Server miteinander reden und warum ein Dienst auch unter Last stabil bleibt. Genau deshalb bin ich nach der Technikerausbildung in die Cloud gegangen.",
     ich2:"Ich zerlege Probleme gern in kleine Schritte, bis etwas Funktionierendes daraus wird. Ich arbeite gern im Team, und durch fünf Sprachen finde ich fast mit jedem eine gemeinsame.",
     sprachen:"Sprachen",projNote:"Beispielprojekte, werden durch meine echten Arbeiten ersetzt.",
-    kTitle:"Lass uns reden.",kLead:"Offen für Praktika, Projekte und alles rund um Cloud und IT. Hol dir meinen Lebenslauf, alle Infos stehen drin.",
+    kTitle:"Lass uns reden.",
     kOrt:"Wohnort",kAusb:"Ausbildung",
     mLoad:"Der Lebenslauf lädt noch, bitte gleich nochmal versuchen.",mSaved:"Lebenslauf gespeichert.",mStart:"Download gestartet.",mNo:"Download abgebrochen.",mErr:"Download hier nicht möglich. Öffne die Seite im Browser.",
     cvTitle:"Student BTS Cloud Computing",cvAusb:"Ausbildung",cvSpr:"Sprachen",cvKennt:"Kenntnisse",cvKontakt:"Kontakt",cvFile:"Lebenslauf_Damir_Korac.pdf"},
-  en:{dtName:"Technician Diploma",role:"Student · BTS Cloud Computing",navWeg:"Education",navIch:"About me",navSkills:"Skills",navProj:"Projects",navKontakt:"Contact",
+  en:{copy:"Copy",copied:"Copied ✓",prakName:"Internship",hobT:"Gym",hobD:"My balance to the screen: I train regularly.",kMail:"Send an email →",cvErf:"Experience",cvInt:"Interests",
+    kLead:"Open to internships, projects and anything around cloud and IT. Send me an email or grab my CV.",dtName:"Technician Diploma",role:"Student · BTS Cloud Computing",navWeg:"Education",navIch:"About me",navSkills:"Skills",navProj:"Projects",navKontakt:"Contact",
     heroLead:"I build infrastructure that runs: servers, networks and services in the cloud. Right now I'm focused on Azure and Docker.",
     certK:"Certification",certS:"In preparation",cvCert:"Certification",
     cvBtn:"Download CV ↓",heroWeg:"See my path ↓",ort:"Tetange, Luxembourg",ziel:"Goal",heute:"today",
     ich1:"I care about what happens behind an app: where the data lives, how servers talk to each other and why a service stays stable under load. That is exactly why I moved into the cloud after my technician training.",
     ich2:"I like breaking problems down into small steps until something works. I enjoy working in a team, and with five languages I can find a common one with almost anyone.",
     sprachen:"Languages",projNote:"Sample projects, to be replaced with my real work.",
-    kTitle:"Let's talk.",kLead:"Open to internships, projects and anything around cloud and IT. Grab my CV, everything is in there.",
+    kTitle:"Let's talk.",
     kOrt:"Location",kAusb:"Education",
     mLoad:"The CV is still loading, please try again in a moment.",mSaved:"CV saved.",mStart:"Download started.",mNo:"Download cancelled.",mErr:"Download not possible here. Open the page in a browser.",
     cvTitle:"BTS Cloud Computing student",cvAusb:"Education",cvSpr:"Languages",cvKennt:"Skills",cvKontakt:"Contact",cvFile:"CV_Damir_Korac.pdf"}
@@ -248,15 +287,18 @@ const EDU={
   de:[
     {k:"dt",t:"Technikerdiplom Informatik",w:"Lycée Guillaume Kroll, Esch-sur-Alzette",when:"2022 – 2026",txt:"Vierjährige Technikerausbildung in Informatik, abgeschlossen.",li:["Programmierung und Softwareentwicklung","Netzwerke, Betriebssysteme und Hardware","Datenbanken und Webentwicklung"]},
     {k:"bts",t:"BTS Cloud Computing",w:"Lycée Guillaume Kroll, Esch-sur-Alzette",when:"seit 2026",txt:"Zweijährige Hochschulausbildung, aktuell im ersten Jahr.",li:["Cloud-Infrastruktur und Virtualisierung","Server- und Netzwerkadministration","Praktikum im zweiten Jahr"]},
-    {k:"plan",t:"Nach dem BTS",w:"",when:"ab 2028",txt:"Einstieg in den Job oder weiteres Studium, die Richtung ist noch offen.",li:[]}],
+    {k:"plan",t:"Nach dem BTS",w:"",when:"ab 2028",txt:"Einstieg in den Job oder weiteres Studium, die Richtung ist noch offen.",li:[]},
+    {k:"prak",t:"Praktikum als Informatiker",w:"Gemeinde Düdelingen",when:"2025 · 6 Wochen",txt:"Sechs Wochen Praktikum während meines Technikerdiploms.",cv:"Sechs Wochen während des Technikerdiploms: Netzwerk- und Glasfaserkabel gepatcht und Server konfiguriert.",li:["Netzwerk- und Glasfaserkabel gepatcht","Server konfiguriert","Einblick in den IT-Alltag einer Gemeindeverwaltung"]}],
   en:[
     {k:"dt",t:"Technician Diploma in IT",w:"Lycée Guillaume Kroll, Esch-sur-Alzette",when:"2022 – 2026",txt:"Four-year IT technician diploma, completed.",li:["Programming and software development","Networks, operating systems and hardware","Databases and web development"]},
     {k:"bts",t:"BTS Cloud Computing",w:"Lycée Guillaume Kroll, Esch-sur-Alzette",when:"since 2026",txt:"Two-year higher education programme, currently in year one.",li:["Cloud infrastructure and virtualisation","Server and network administration","Internship in year two"]},
-    {k:"plan",t:"After the BTS",w:"",when:"from 2028",txt:"Starting a job or further studies, the direction is still open.",li:[]}]
+    {k:"plan",t:"After the BTS",w:"",when:"from 2028",txt:"Starting a job or further studies, the direction is still open.",li:[]},
+    {k:"prak",t:"IT internship",w:"Municipality of Dudelange",when:"2025 · 6 weeks",txt:"Six-week internship during my technician diploma.",cv:"Six weeks during my technician diploma: patched network and fibre cables and configured servers.",li:["Patched network and fibre cables","Configured servers","Insight into the day-to-day IT of a municipal administration"]}]
 };
-const SPAN={dt:[[2022,9],[2026,7]],bts:[[2026,9],[2028,7]],plan:[[2028,7],[2029,1]]};
-const LANGS={de:["Luxemburgisch","Deutsch","Französisch","Englisch","Serbokroatisch"],en:["Luxembourgish","German","French","English","Serbo-Croatian"]};
-const LCODE=["LB","DE","FR","EN","BCS"];
+const SPAN={prak:[[2025,1],[2026,1]],dt:[[2022,9],[2026,7]],bts:[[2026,9],[2028,7]],plan:[[2028,7],[2029,1]]};
+const LANGS={
+  de:[["Luxemburgisch","Muttersprache",5],["Serbokroatisch","Muttersprache",5],["Deutsch","Sehr gut",4],["Englisch","Gut",3],["Französisch","Grundkenntnisse",2]],
+  en:[["Luxembourgish","Native",5],["Serbo-Croatian","Native",5],["German","Fluent",4],["English","Good",3],["French","Basic",2]]};
 const AREAS={
   de:[{hi:1,t:"Cloud & Infrastruktur",d:"Schwerpunkt meines BTS.",tags:["Microsoft Azure","Docker","Virtualisierung","Linux-Server"]},{t:"Netzwerke & Systeme",d:"Grundlage aus dem Technikerdiplom.",tags:["Netzwerke","Windows & Linux","Hardware"]},{t:"Entwicklung",d:"Code, Daten und Web.",tags:["Programmierung","SQL","HTML & CSS"]}],
   en:[{hi:1,t:"Cloud & infrastructure",d:"Focus of my BTS.",tags:["Microsoft Azure","Docker","Virtualisation","Linux servers"]},{t:"Networks & systems",d:"Foundation from my technician diploma.",tags:["Networking","Windows & Linux","Hardware"]},{t:"Development",d:"Code, data and web.",tags:["Programming","SQL","HTML & CSS"]}]
@@ -281,8 +323,33 @@ const ic={
   vm:`<rect x="40" y="20" width="120" height="84" rx="8" fill="var(--ink)"/><g fill="var(--bg)" opacity=".85"><rect x="52" y="32" width="44" height="30" rx="4"/><rect x="104" y="32" width="44" height="30" rx="4"/><rect x="52" y="68" width="44" height="26" rx="4"/></g><rect x="104" y="68" width="44" height="26" rx="4" fill="var(--acc)"/>`
 };
 
+/* French */
+T.fr={copy:"Copier",copied:"Copié ✓",prakName:"Stage",hobT:"Salle de sport",hobD:"Mon équilibre loin de l'écran : je m'entraîne régulièrement.",kMail:"Envoyer un e-mail →",cvErf:"Expérience",cvInt:"Centres d'intérêt",
+  kLead:"Ouvert aux stages, aux projets et à tout ce qui touche au cloud et à l'informatique. Écris-moi un e-mail ou télécharge mon CV.",dtName:"Diplôme de technicien",role:"Étudiant · BTS Cloud Computing",navWeg:"Parcours",navIch:"À propos",navSkills:"Compétences",navProj:"Projets",navKontakt:"Contact",
+  heroLead:"Je construis une infrastructure qui tourne : serveurs, réseaux et services dans le cloud. En ce moment, je me concentre surtout sur Azure et Docker.",
+  certK:"Certification",certS:"En préparation",cvCert:"Certification",
+  cvBtn:"Télécharger le CV ↓",heroWeg:"Voir mon parcours ↓",ort:"Tétange, Luxembourg",ziel:"Objectif",heute:"aujourd'hui",
+  ich1:"Ce qui m'intéresse, c'est ce qui se passe derrière une application : où sont les données, comment les serveurs communiquent et pourquoi un service reste stable sous la charge. C'est pour ça que je me suis orienté vers le cloud après ma formation de technicien.",
+  ich2:"J'aime décomposer un problème en petites étapes jusqu'à ce que ça fonctionne. J'aime travailler en équipe, et avec cinq langues je trouve presque toujours une langue commune.",
+  sprachen:"Langues",kTitle:"Parlons-en.",kOrt:"Domicile",kAusb:"Formation",
+  mLoad:"Le CV est encore en chargement, réessaie dans un instant.",mSaved:"CV enregistré.",mStart:"Téléchargement lancé.",mNo:"Téléchargement annulé.",mErr:"Téléchargement impossible ici. Ouvre la page dans un navigateur.",
+  cvTitle:"Étudiant en BTS Cloud Computing",cvAusb:"Formation",cvSpr:"Langues",cvKennt:"Compétences",cvKontakt:"Contact",cvFile:"CV_Damir_Korac_FR.pdf"};
+EDU.fr=[
+  {k:"dt",t:"Diplôme de technicien en informatique",w:"Lycée Guillaume Kroll, Esch-sur-Alzette",when:"2022 – 2026",txt:"Formation de technicien en informatique sur quatre ans, terminée.",li:["Programmation et développement logiciel","Réseaux, systèmes d'exploitation et matériel","Bases de données et développement web"]},
+  {k:"bts",t:"BTS Cloud Computing",w:"Lycée Guillaume Kroll, Esch-sur-Alzette",when:"depuis 2026",txt:"Formation supérieure de deux ans, actuellement en première année.",li:["Infrastructure cloud et virtualisation","Administration de serveurs et de réseaux","Stage en deuxième année"]},
+  {k:"plan",t:"Après le BTS",w:"",when:"à partir de 2028",txt:"Entrée dans la vie active ou poursuite d'études, la direction reste ouverte.",li:[]},
+  {k:"prak",t:"Stage en informatique",w:"Ville de Dudelange",when:"2025 · 6 semaines",txt:"Stage de six semaines pendant mon diplôme de technicien.",cv:"Six semaines pendant le diplôme de technicien : brassage de câbles réseau et fibre, configuration de serveurs.",li:["Brassage de câbles réseau et fibre optique","Configuration de serveurs","Découverte de l'informatique au quotidien dans une administration communale"]}];
+LANGS.fr=[["Luxembourgeois","Langue maternelle",5],["Serbo-croate","Langue maternelle",5],["Allemand","Très bien",4],["Anglais","Bien",3],["Français","Notions de base",2]];
+AREAS.fr=[{hi:1,t:"Cloud & infrastructure",d:"Le cœur de mon BTS.",tags:["Microsoft Azure","Docker","Virtualisation","Serveurs Linux"]},{t:"Réseaux & systèmes",d:"La base de mon diplôme de technicien.",tags:["Réseaux","Windows & Linux","Matériel"]},{t:"Développement",d:"Code, données et web.",tags:["Programmation","SQL","HTML & CSS"]}];
+PROJ.fr=[
+  {i:"gms",k:"Projet scolaire BTS · Gestion de projet",t:"Grade Management System",d:"Une application web de gestion des notes : les élèves se connectent pour voir leurs notes, les enseignants les saisissent et les modifient.",
+   li:["Application web Python avec une base de données SQL relationnelle","Mots de passe hachés de façon sécurisée et connexion pour deux rôles","Entièrement sous Docker, démarre avec une seule commande : docker compose up","Planifié avec des personas, des user stories, MoSCoW et MS Planner"],tags:["Python","SQL","Docker","MS Planner"]},
+  {i:"lab",k:"Projet d'équipe BTS · Octobre 2026",t:"Digital Sciences Learning Lab",d:"Conception en équipe d'un cours de Digital Sciences de 50 minutes pour des élèves de 5e, avec notre propre proof of concept.",
+   li:["Personas et user stories avec critères d'acceptation","Plan de projet dans MS Planner avec jalons, risques et dépendances","Proof of concept réalisé et testé","Supports de cours et présentation créés"],tags:["Gestion de projet","Proof of concept","MS Planner","Travail d'équipe"]}];
+
+const LS=['de','en','fr'];
 let L='de',sel='bts';
-try{const s=localStorage.getItem('lang');if(s==='de'||s==='en')L=s;else if(!/^de/i.test(navigator.language||''))L='en'}catch(e){}
+try{const s=localStorage.getItem('lang');if(LS.includes(s))L=s;else{const n=(navigator.language||'').slice(0,2).toLowerCase();L=LS.includes(n)?n:'en'}}catch(e){}
 
 /* timeline */
 const Y0=2022,Y1=2029,pos=(y,m)=>((y+(m-1)/12)-Y0)/(Y1-Y0)*100;
@@ -309,7 +376,7 @@ function render(){
   document.documentElement.lang=L;
   document.querySelectorAll('[data-t]').forEach(el=>{const v=T[L][el.dataset.t];if(v)el.textContent=v});
   document.querySelectorAll('.lang-sw button').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.l===L)));
-  document.getElementById('langs').innerHTML=LANGS[L].map((l,i)=>`<div class="lang"><b>${l}</b><span>${LCODE[i]}</span></div>`).join('');
+  document.getElementById('langs').innerHTML=LANGS[L].map(([n,lv,s])=>`<div class="lang"><b>${n}</b><span class="lv"><span class="dots" aria-hidden="true">${[1,2,3,4,5].map(i=>`<i class="${i<=s?'on':''}"></i>`).join('')}</span>${lv}</span></div>`).join('');
   document.getElementById('areas').innerHTML=AREAS[L].map(a=>`<div class="area${a.hi?' hi':''}"><h3>${a.t}</h3><p>${a.d}</p><div class="tags">${a.tags.map(t=>`<span>${t}</span>`).join('')}</div></div>`).join('');
   document.getElementById('proj').innerHTML=PROJ[L].map(p=>`<article class="card"><svg viewBox="0 0 200 120" aria-hidden="true">${ic[p.i]}</svg><div class="kind">${p.k}</div><h3>${p.t}</h3><p>${p.d}</p><ul>${p.li.map(x=>`<li>${x}</li>`).join('')}</ul><div class="tags">${p.tags.map(x=>`<span>${x}</span>`).join('')}</div></article>`).join('');
   document.querySelectorAll('.msg').forEach(m=>m.textContent='');
@@ -321,13 +388,21 @@ render();
 /* light / dark switch */
 const root=document.documentElement,tb=document.getElementById('themeBtn');
 const isDark=()=>{const f=root.style.colorScheme;if(f)return f==='dark';const a=root.getAttribute('data-theme');if(a)return a==='dark';return matchMedia('(prefers-color-scheme: dark)').matches};
-const paintBtn=()=>{const d=isDark();tb.classList.toggle('is-dark',d);tb.setAttribute('aria-label',L==='de'?(d?'Hell anzeigen':'Dunkel anzeigen'):(d?'Light mode':'Dark mode'))};
+const paintBtn=()=>{const d=isDark();tb.classList.toggle('is-dark',d);tb.setAttribute('aria-label',{de:d?'Hell anzeigen':'Dunkel anzeigen',en:d?'Light mode':'Dark mode',fr:d?'Mode clair':'Mode sombre'}[L])};
 try{const m=localStorage.getItem('mode');if(m==='dark'||m==='light')root.style.colorScheme=m}catch(e){}
 tb.addEventListener('click',()=>{const m=isDark()?'light':'dark';root.style.colorScheme=m;try{localStorage.setItem('mode',m)}catch(e){}paintBtn()});
 matchMedia('(prefers-color-scheme: dark)').addEventListener('change',paintBtn);
 new MutationObserver(paintBtn).observe(root,{attributes:true,attributeFilter:['data-theme']});
 document.querySelectorAll('.lang-sw button').forEach(b=>b.addEventListener('click',paintBtn));
 paintBtn();
+
+/* copy e-mail */
+document.getElementById('copyMail').addEventListener('click',async e=>{const b=e.currentTarget;try{await navigator.clipboard.writeText('damirkorac04@gmail.com');b.textContent=T[L].copied;setTimeout(()=>{b.textContent=T[L].copy},1800)}catch(err){const a=b.previousElementSibling,r=document.createRange();r.selectNodeContents(a);const s=getSelection();s.removeAllRanges();s.addRange(r)}});
+
+/* scroll progress */
+const bar=document.getElementById('progress');
+const prog=()=>{const m=document.documentElement.scrollHeight-innerHeight;bar.style.transform=`scaleX(${m>0?Math.min(scrollY/m,1):0})`};
+addEventListener('scroll',prog,{passive:true});addEventListener('resize',prog);prog();
 
 /* photo as JPEG for the PDF */
 let fotoJpg=null;
@@ -343,25 +418,30 @@ function makeCV(){
   if(fotoJpg){doc.setFillColor(...O);doc.roundedRect(163,6.5,29,35,2,2,'F');doc.addImage(fotoJpg,'JPEG',164,7.5,27,33.75)}
   doc.setTextColor(255);doc.setFont('helvetica','bold');doc.setFontSize(28);doc.text('Damir Korac',26,21);
   doc.setFont('helvetica','normal');doc.setFontSize(12);doc.text(t.cvTitle,26,30);
-  doc.setFontSize(10);doc.setTextColor(200);doc.text(t.ort+'   ·   linkedin.com/in/koracdamir',26,38);
-  y=62;
-  const sec=s=>{doc.setTextColor(...O);doc.setFont('helvetica','bold');doc.setFontSize(13);doc.text(s,20,y);doc.setDrawColor(201,203,208);doc.line(20,y+2.5,190,y+2.5);y+=11};
-  sec(t.cvAusb);
-  EDU[L].filter(e=>e.k!=='plan').reverse().forEach(e=>{
+  doc.setFontSize(9.5);doc.setTextColor(205);
+  doc.text(t.ort+'   ·   damirkorac04@gmail.com',26,36.5);
+  doc.text('github.com/krcdamir   ·   linkedin.com/in/koracdamir',26,41.5);
+  y=58;
+  const need=h=>{if(y+h>287){doc.addPage();y=22}};
+  const sec=s=>{need(18);doc.setTextColor(...O);doc.setFont('helvetica','bold');doc.setFontSize(13);doc.text(s,20,y);doc.setDrawColor(201,203,208);doc.line(20,y+2.5,190,y+2.5);y+=9};
+  const entry=e=>{
+    need(18);
     doc.setTextColor(17);doc.setFont('helvetica','bold');doc.setFontSize(12);doc.text(e.t,20,y);
     doc.setFont('helvetica','normal');doc.setFontSize(10);doc.setTextColor(91,95,102);doc.text(e.when,190,y,{align:'right'});
-    y+=5.5;doc.text(e.w,20,y);y+=6;doc.setTextColor(17);
-    e.li.forEach(l=>{doc.text('–  '+l,24,y);y+=5.5});y+=6;
-  });
+    y+=5.2;doc.text(e.w,20,y);y+=5.6;doc.setTextColor(17);
+    doc.setTextColor(91,95,102);const d=doc.splitTextToSize(e.cv||e.txt,170);doc.text(d,20,y);y+=d.length*4.6+3.5;
+  };
+  sec(t.cvErf);entry(EDU[L].find(e=>e.k==='prak'));
+  sec(t.cvAusb);['bts','dt'].forEach(k=>entry(EDU[L].find(e=>e.k===k)));
   sec(t.navProj);
-  PROJ[L].forEach(p=>{doc.setTextColor(17);doc.setFont('helvetica','bold');doc.setFontSize(12);doc.text(p.t,20,y);y+=5.5;doc.setFont('helvetica','normal');doc.setFontSize(10);doc.setTextColor(91,95,102);const w=doc.splitTextToSize(p.d,170);doc.text(w,20,y);y+=w.length*4.8+1;doc.text(p.tags.join(', '),20,y);y+=8});
-  y+=2;
-  sec(t.cvSpr);
-  doc.setTextColor(17);doc.setFont('helvetica','normal');doc.setFontSize(11);doc.text(LANGS[L].join('   ·   '),20,y);y+=10;
+  PROJ[L].forEach(p=>{const w=doc.splitTextToSize(p.d,170);need(14+w.length*4.6);doc.setTextColor(17);doc.setFont('helvetica','bold');doc.setFontSize(12);doc.text(p.t,20,y);y+=5.2;doc.setFont('helvetica','normal');doc.setFontSize(10);doc.setTextColor(91,95,102);doc.text(w,20,y);y+=w.length*4.6+0.6;doc.setTextColor(...O);doc.text(p.tags.join(", "),20,y);y+=7});
   sec(t.cvKennt);
-  AREAS[L].forEach(a=>{doc.setFont('helvetica','bold');doc.setFontSize(11);doc.setTextColor(17);doc.text(a.t,20,y);doc.setFont('helvetica','normal');doc.setTextColor(91,95,102);doc.text(a.tags.join(', '),75,y);y+=7});
-  y+=4;sec(t.cvCert);
-  doc.setTextColor(17);doc.setFont('helvetica','bold');doc.setFontSize(11);doc.text('Microsoft Azure Fundamentals (AZ-900)',20,y);doc.setFont('helvetica','normal');doc.setTextColor(91,95,102);doc.text(t.certS,190,y,{align:'right'});
+  AREAS[L].forEach(a=>{need(7);doc.setFont('helvetica','bold');doc.setFontSize(11);doc.setTextColor(17);doc.text(a.t,20,y);doc.setFont('helvetica','normal');doc.setTextColor(91,95,102);doc.text(a.tags.join(', '),75,y);y+=6.5});
+  need(7);doc.setFont('helvetica','bold');doc.setTextColor(17);doc.text(t.cvCert,20,y);doc.setFont('helvetica','normal');doc.setTextColor(91,95,102);doc.text('Microsoft Azure Fundamentals (AZ-900) · '+t.certS,75,y);y+=10;
+  sec(t.cvSpr);
+  LANGS[L].forEach(([n,lv],i)=>{const col=i%2,x=col?110:20;if(!col)need(6.5);doc.setFont('helvetica','bold');doc.setFontSize(11);doc.setTextColor(17);doc.text(n,x,y);doc.setFont('helvetica','normal');doc.setTextColor(91,95,102);doc.text(lv,x+40,y);if(col||i===LANGS[L].length-1)y+=6.5});
+  y+=3.5;sec(t.cvInt);
+  doc.setFont('helvetica','normal');doc.setFontSize(11);doc.setTextColor(17);doc.text(t.hobT,20,y);
   return doc.output('blob');
 }
 let dl=null;

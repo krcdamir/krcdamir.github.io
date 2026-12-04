@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Seite nicht gefunden · Damir Korac</title>
+<meta name="robots" content="noindex">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 64 64%27%3E%3Crect width=%2764%27 height=%2764%27 rx=%2714%27 fill=%27%23101713%27/%3E%3Ctext x=%2732%27 y=%2743%27 font-family=%27Arial,sans-serif%27 font-weight=%27800%27 font-size=%2730%27 fill=%27%23bef3a2%27 text-anchor=%27middle%27%3EDK%3C/text%3E%3C/svg%3E">
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;600;800&family=Geist+Mono:wght@500&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--bg:#101713;--panel:#1b2720;--ink:#f0f7ef;--mute:#a9bcae;--line:#34463a;--acc:#bef3a2}
+*{box-sizing:border-box}
+body{margin:0;min-height:100svh;display:grid;place-items:center;background:var(--bg);color:var(--ink);font:16px/1.55 Geist,system-ui,sans-serif;padding:24px max(5vw,16px)}
+main{max-width:640px;width:100%}
+.term{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:18px 20px;font:500 15px/1.7 "Geist Mono",monospace;color:var(--mute);overflow-x:auto;margin-bottom:28px}
+.term b{color:var(--acc);font-weight:500}
+.term .err{color:#ffb4a8}
+h1{font-size:clamp(64px,14vw,120px);line-height:.9;letter-spacing:-.05em;margin:0 0 12px;font-weight:800}
+p{color:var(--mute);font-size:18px;margin:0 0 28px}
+a.btn{display:inline-flex;align-items:center;min-height:50px;padding:0 22px;border-radius:10px;background:var(--acc);color:#122015;font-weight:600;text-decoration:none}
+a.btn:hover{filter:brightness(1.06)}
+a.btn:focus-visible{outline:2px solid var(--ink);outline-offset:3px}
+</style>
+</head>
+<body>
+<main>
+  <div class="term" aria-hidden="true">
+    <div><b>damir@cloud</b>:~$ curl -I krcdamir.github.io<span id="path"></span></div>
+    <div class="err">HTTP/2 404 Not Found</div>
+  </div>
+  <h1>404</h1>
+  <p id="msg">Diese Seite gibt es nicht. Vielleicht ein Tippfehler im Link?</p>
+  <a class="btn" href="/" id="home">Zurück zum Portfolio →</a>
+</main>
+<script>
+{
+  document.getElementById('path').textContent=location.pathname;
+  let l='de';
+  try{const s=localStorage.getItem('lang');if(['de','en','fr'].includes(s))l=s;else{const n=(navigator.language||'').slice(0,2);l=['de','en','fr'].includes(n)?n:'en'}}catch(e){}
+  const t={en:["This page doesn't exist. Maybe a typo in the link?","Back to the portfolio →"],fr:["Cette page n'existe pas. Peut-être une faute de frappe dans le lien ?","Retour au portfolio →"]}[l];
+  if(t){document.documentElement.lang=l;document.getElementById('msg').textContent=t[0];document.getElementById('home').textContent=t[1]}
+}
+</script>
+</body>
+</html>
