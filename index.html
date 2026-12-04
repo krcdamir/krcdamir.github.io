@@ -165,7 +165,7 @@ footer .wrap{border-top:1px solid var(--line);padding-top:24px}
     <h2 style="font-size:24px;margin-bottom:22px" data-t="navWeg">Werdegang</h2>
     <div class="track" id="track">
       <div class="ticks" id="ticks"></div>
-      <button class="span dt" data-k="dt" type="button">DT Informatique</button>
+      <button class="span dt" data-k="dt" type="button" data-t="dtName">Technikerdiplom</button>
       <button class="span bts" data-k="bts" type="button">BTS Cloud Computing</button>
       <button class="span plan" data-k="plan" type="button" data-t="ziel">Ziel</button>
       <div class="ptr" id="ptr"><em data-t="heute">heute</em></div>
@@ -221,7 +221,7 @@ footer .wrap{border-top:1px solid var(--line);padding-top:24px}
 <script>
 {
 const T={
-  de:{role:"Student · BTS Cloud Computing",navWeg:"Werdegang",navIch:"Über mich",navSkills:"Skills",navProj:"Projekte",navKontakt:"Kontakt",
+  de:{dtName:"Technikerdiplom",role:"Student · BTS Cloud Computing",navWeg:"Werdegang",navIch:"Über mich",navSkills:"Skills",navProj:"Projekte",navKontakt:"Kontakt",
     heroLead:"Ich mache Infrastruktur, die läuft: Server, Netzwerke und Dienste in der Cloud. Zurzeit beschäftige ich mich vor allem mit Azure und Docker.",
     certK:"Zertifizierung",certS:"In Vorbereitung",cvCert:"Zertifizierung",
     cvBtn:"Lebenslauf herunterladen ↓",heroWeg:"Werdegang ansehen ↓",ort:"Tetange, Luxemburg",ziel:"Ziel",heute:"heute",
@@ -232,7 +232,7 @@ const T={
     kOrt:"Wohnort",kAusb:"Ausbildung",
     mLoad:"Der Lebenslauf lädt noch, bitte gleich nochmal versuchen.",mSaved:"Lebenslauf gespeichert.",mStart:"Download gestartet.",mNo:"Download abgebrochen.",mErr:"Download hier nicht möglich. Öffne die Seite im Browser.",
     cvTitle:"Student BTS Cloud Computing",cvAusb:"Ausbildung",cvSpr:"Sprachen",cvKennt:"Kenntnisse",cvKontakt:"Kontakt",cvFile:"Lebenslauf_Damir_Korac.pdf"},
-  en:{role:"Student · BTS Cloud Computing",navWeg:"Education",navIch:"About me",navSkills:"Skills",navProj:"Projects",navKontakt:"Contact",
+  en:{dtName:"Technician Diploma",role:"Student · BTS Cloud Computing",navWeg:"Education",navIch:"About me",navSkills:"Skills",navProj:"Projects",navKontakt:"Contact",
     heroLead:"I build infrastructure that runs: servers, networks and services in the cloud. Right now I'm focused on Azure and Docker.",
     certK:"Certification",certS:"In preparation",cvCert:"Certification",
     cvBtn:"Download CV ↓",heroWeg:"See my path ↓",ort:"Tetange, Luxembourg",ziel:"Goal",heute:"today",
@@ -246,11 +246,11 @@ const T={
 };
 const EDU={
   de:[
-    {k:"dt",t:"DT Informatique",w:"Lycée Guillaume Kroll, Esch-sur-Alzette",when:"2022 – 2026",txt:"Vierjährige Technikerausbildung in Informatik, abgeschlossen.",li:["Programmierung und Softwareentwicklung","Netzwerke, Betriebssysteme und Hardware","Datenbanken und Webentwicklung"]},
+    {k:"dt",t:"Technikerdiplom Informatik",w:"Lycée Guillaume Kroll, Esch-sur-Alzette",when:"2022 – 2026",txt:"Vierjährige Technikerausbildung in Informatik, abgeschlossen.",li:["Programmierung und Softwareentwicklung","Netzwerke, Betriebssysteme und Hardware","Datenbanken und Webentwicklung"]},
     {k:"bts",t:"BTS Cloud Computing",w:"Lycée Guillaume Kroll, Esch-sur-Alzette",when:"seit 2026",txt:"Zweijährige Hochschulausbildung, aktuell im ersten Jahr.",li:["Cloud-Infrastruktur und Virtualisierung","Server- und Netzwerkadministration","Praktikum im zweiten Jahr"]},
     {k:"plan",t:"Nach dem BTS",w:"",when:"ab 2028",txt:"Einstieg in den Job oder weiteres Studium, die Richtung ist noch offen.",li:[]}],
   en:[
-    {k:"dt",t:"DT Informatique",w:"Lycée Guillaume Kroll, Esch-sur-Alzette",when:"2022 – 2026",txt:"Four-year IT technician diploma, completed.",li:["Programming and software development","Networks, operating systems and hardware","Databases and web development"]},
+    {k:"dt",t:"Technician Diploma in IT",w:"Lycée Guillaume Kroll, Esch-sur-Alzette",when:"2022 – 2026",txt:"Four-year IT technician diploma, completed.",li:["Programming and software development","Networks, operating systems and hardware","Databases and web development"]},
     {k:"bts",t:"BTS Cloud Computing",w:"Lycée Guillaume Kroll, Esch-sur-Alzette",when:"since 2026",txt:"Two-year higher education programme, currently in year one.",li:["Cloud infrastructure and virtualisation","Server and network administration","Internship in year two"]},
     {k:"plan",t:"After the BTS",w:"",when:"from 2028",txt:"Starting a job or further studies, the direction is still open.",li:[]}]
 };
@@ -258,8 +258,8 @@ const SPAN={dt:[[2022,9],[2026,7]],bts:[[2026,9],[2028,7]],plan:[[2028,7],[2029,
 const LANGS={de:["Luxemburgisch","Deutsch","Französisch","Englisch","Serbokroatisch"],en:["Luxembourgish","German","French","English","Serbo-Croatian"]};
 const LCODE=["LB","DE","FR","EN","BCS"];
 const AREAS={
-  de:[{hi:1,t:"Cloud & Infrastruktur",d:"Schwerpunkt meines BTS.",tags:["Microsoft Azure","Docker","Virtualisierung","Linux-Server"]},{t:"Netzwerke & Systeme",d:"Grundlage aus dem DT.",tags:["Netzwerke","Windows & Linux","Hardware"]},{t:"Entwicklung",d:"Code, Daten und Web.",tags:["Programmierung","SQL","HTML & CSS"]}],
-  en:[{hi:1,t:"Cloud & infrastructure",d:"Focus of my BTS.",tags:["Microsoft Azure","Docker","Virtualisation","Linux servers"]},{t:"Networks & systems",d:"Foundation from the DT.",tags:["Networking","Windows & Linux","Hardware"]},{t:"Development",d:"Code, data and web.",tags:["Programming","SQL","HTML & CSS"]}]
+  de:[{hi:1,t:"Cloud & Infrastruktur",d:"Schwerpunkt meines BTS.",tags:["Microsoft Azure","Docker","Virtualisierung","Linux-Server"]},{t:"Netzwerke & Systeme",d:"Grundlage aus dem Technikerdiplom.",tags:["Netzwerke","Windows & Linux","Hardware"]},{t:"Entwicklung",d:"Code, Daten und Web.",tags:["Programmierung","SQL","HTML & CSS"]}],
+  en:[{hi:1,t:"Cloud & infrastructure",d:"Focus of my BTS.",tags:["Microsoft Azure","Docker","Virtualisation","Linux servers"]},{t:"Networks & systems",d:"Foundation from my technician diploma.",tags:["Networking","Windows & Linux","Hardware"]},{t:"Development",d:"Code, data and web.",tags:["Programming","SQL","HTML & CSS"]}]
 };
 const PROJ={
   de:[
