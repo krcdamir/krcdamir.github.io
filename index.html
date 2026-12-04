@@ -62,8 +62,6 @@ p{margin:0 0 12px}
 .portrait{position:relative;margin:0;justify-self:center;width:min(100%,400px)}
 .portrait::before{content:"";position:absolute;inset:18px -18px -18px 18px;border:3px solid var(--acc);border-radius:22px}
 .portrait img{position:relative;display:block;width:100%;height:auto;aspect-ratio:4/5;object-fit:cover;object-position:50% 25%;border-radius:22px;background:#3a3c40}
-.portrait figcaption{position:absolute;left:-14px;bottom:28px;background:var(--fill);color:var(--bg);font:600 14px Geist,sans-serif;padding:10px 14px;border-radius:10px;display:flex;align-items:center;gap:8px}
-.portrait figcaption i{width:8px;height:8px;border-radius:50%;background:var(--acc);display:inline-block}
 .scale{margin-top:clamp(40px,5vw,72px);background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:28px clamp(14px,2.5vw,32px) 20px}
 .track{position:relative;height:150px}
 .ticks{position:absolute;left:0;right:0;bottom:0;height:40px}
@@ -160,9 +158,7 @@ footer .wrap{border-top:1px solid var(--line);padding-top:24px}
       <div class="msg" aria-live="polite"></div>
     </div>
     <figure class="portrait">
-      <img id="foto" src="foto.webp" alt="Damir Korac" width="400" height="500">
-      <figcaption><i></i><span data-t="ort">Tetange, Luxemburg</span></figcaption>
-    </figure>
+      <img id="foto" src="foto.webp" alt="Damir Korac" width="400" height="500">    </figure>
   </div>
 
   <div class="scale" id="weg">
